@@ -570,11 +570,21 @@ function closeModal() { document.getElementById('modal-overlay').classList.remov
 document.getElementById('modal-overlay').addEventListener('click', (e) => { if (e.target.id === 'modal-overlay') closeModal(); });
 
 function esc(str) { return String(str ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
-function todayISO() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
 
 /* ============================================================
    DATE FORMATTING (FIXED TIME & DATE DISPLAY)
    ============================================================ */
+function todayISO() { 
+  const d = new Date(); 
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); 
+}
+
+function nowLocalISO() {
+  const d = new Date();
+  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  return d.toISOString().slice(0, 16);
+}
+
 function parseThaiDate(str) {
   if (!str) return null;
   const s = String(str).trim();
@@ -756,8 +766,8 @@ function renderRequestView() {
       <div class="section-title"><h2><span class="step-badge">1</span>ข้อมูลผู้เบิก</h2></div>
       <div class="form-row">
         <div class="form-group">
-          <label>วันที่เบิกยา</label>
-          <input type="date" id="rf-date" value="${todayISO()}">
+          <label>วันและเวลาที่เบิกยา</label>
+          <input type="datetime-local" id="rf-date" value="${nowLocalISO()}">
         </div>
         <div class="form-group">
           <label>รหัสพนักงาน</label>
@@ -1397,11 +1407,11 @@ function buildHistoryPrintArea(type, records, from, to) {
         ${title}
       </h1>
       <div style="font-size:16pt; font-weight:bold; text-align:center; margin-bottom:12px;">
-        บริษัท ครัวการบินกรุงเทพ ดอนเมือง จำกัด
+        บริษัท ครัวการบินกรุงเทพ จำกัด (สาขาดอนเมือง)
       </div>
 
       <div style="font-size:14pt; line-height:1.6; text-indent:2.5em; margin-bottom:18px; text-align:justify; color:#000;">
-        เอกสารชุดนี้จัดทำขึ้นเพื่อบันทึกประวัติการ${isReq ? 'เบิกจ่าย' : 'นำเข้า'}ยาและเวชภัณฑ์ของบริษัท ครัวการบินกรุงเทพ ดอนเมือง จำกัด โดยแสดงรายละเอียดวันที่ รายการ และผู้เกี่ยวข้อง เพื่อใช้ในการตรวจสอบ ติดตาม และควบคุมสต๊อกให้มีความถูกต้อง โปร่งใส ตามมาตรฐานความปลอดภัยและอาชีวอนามัย
+        เอกสารชุดนี้จัดทำขึ้นเพื่อบันทึกประวัติการ${isReq ? 'เบิกจ่าย' : 'นำเข้า'}ยาและเวชภัณฑ์ของบริษัท ครัวการบินกรุงเทพ จำกัด (สาขาดอนเมือง) โดยแสดงรายละเอียดวันที่ รายการ และผู้เกี่ยวข้อง เพื่อใช้ในการตรวจสอบ ติดตาม และควบคุมสต๊อกให้มีความถูกต้อง โปร่งใส ตามมาตรฐานความปลอดภัยและอาชีวอนามัย
       </div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:14pt;">
@@ -1469,11 +1479,11 @@ function printFullList() {
         รายการยาและเวชภัณฑ์คงคลัง
       </h1>
       <div style="font-size:16pt; font-weight:bold; text-align:center; margin-bottom:12px;">
-        บริษัท ครัวการบินกรุงเทพ ดอนเมือง จำกัด
+        บริษัท ครัวการบินกรุงเทพ จำกัด (สาขาดอนเมือง)
       </div>
 
       <div style="font-size:14pt; line-height:1.6; text-indent:2.5em; margin-bottom:18px; text-align:justify; color:#000;">
-        เอกสารชุดนี้จัดทำขึ้นเพื่อบันทึกรายการยาและเวชภัณฑ์ที่มีอยู่ประจำบริษัท ครัวการบินกรุงเทพ จดอนเมือง จำกัด โดยแสดงรายละเอียดชื่อยา ปริมาณ วันหมดอายุ และสถานะการใช้งานปัจจุบัน เพื่อใช้ในการตรวจสอบและควบคุมสต๊อกให้ถูกต้องตามมาตรฐาน ทั้งนี้ข้อมูลจะถูกปรับปรุงและตรวจสอบเป็นระยะ เพื่อให้มั่นใจว่ายาที่ใช้ในการปฐมพยาบาลและการดูแลเบื้องต้นมีความพร้อม ปลอดภัย และสามารถนำมาใช้ได้จริงเมื่อเกิดเหตุฉุกเฉิน
+        เอกสารชุดนี้จัดทำขึ้นเพื่อบันทึกรายการยาและเวชภัณฑ์ที่มีอยู่ประจำบริษัท ครัวการบินกรุงเทพ จำกัด (สาขาดอนเมือง) โดยแสดงรายละเอียดชื่อยา ปริมาณ วันหมดอายุ และสถานะการใช้งานปัจจุบัน เพื่อใช้ในการตรวจสอบและควบคุมสต๊อกให้ถูกต้องตามมาตรฐาน ทั้งนี้ข้อมูลจะถูกปรับปรุงและตรวจสอบเป็นระยะ เพื่อให้มั่นใจว่ายาที่ใช้ในการปฐมพยาบาลและการดูแลเบื้องต้นมีความพร้อม ปลอดภัย และสามารถนำมาใช้ได้จริงเมื่อเกิดเหตุฉุกเฉิน
       </div>
 
       <div style="text-align:right; font-size:14pt; margin-bottom:10px;">
@@ -1537,7 +1547,7 @@ function printSlip() {
     const itemRows = a.items.map(it => `<tr><td style="padding:6px 0; border-bottom:1px dashed #ddd; font-size:14pt;">${esc(it.name)}</td><td style="padding:6px 0; text-align:right; border-bottom:1px dashed #ddd; font-size:14pt;">${it.qty} ${esc(it.unit)}</td></tr>`).join('');
     bodyHtml = `
       <div style="display:flex; justify-content:space-between; margin-bottom:16px; font-size:14pt;">
-        <div><div style="color:#444;">วันที่เบิก</div><div>${formatDate(a.date)}</div></div>
+        <div><div style="color:#444;">วันและเวลาที่เบิก</div><div>${formatDate(a.date)}</div></div>
         <div style="text-align:right;"><div style="color:#444;">เลขที่อ้างอิง</div><div>${esc(a.requestId||'-')}</div></div>
       </div>
       <div style="margin-bottom:16px; font-size:14pt;">
@@ -1581,11 +1591,11 @@ function printSlip() {
         ${isReq ? 'ใบเบิกจ่ายยาและเวชภัณฑ์' : 'ใบนำเข้ายาและเวชภัณฑ์'}
       </h1>
       <div style="font-size:16pt; font-weight:bold; text-align:center; margin-bottom:12px;">
-        บริษัท ครัวการบินกรุงเทพ ดอนเมือง จำกัด
+        บริษัท ครัวการบินกรุงเทพ จำกัด (สาขาดอนเมือง)
       </div>
 
       <div style="font-size:14pt; line-height:1.6; text-indent:2.5em; margin-bottom:18px; text-align:justify; color:#000;">
-        เอกสารชุดนี้จัดทำขึ้นเพื่อเป็นหลักฐานการ${isReq ? 'เบิกจ่าย' : 'นำเข้า'}ยาและเวชภัณฑ์ ประจำบริษัท ครัวการบินกรุงเทพ ดอนเมือง จำกัด โดยแสดงรายละเอียดผู้เบิก รายการ จำนวน และผู้ดูแล เพื่อใช้ในการบันทึกและตรวจสอบการใช้งานยาสามัญประจำสำนักงานให้เป็นไปตามระเบียบของบริษัท
+        เอกสารชุดนี้จัดทำขึ้นเพื่อเป็นหลักฐานการ${isReq ? 'เบิกจ่าย' : 'นำเข้า'}ยาและเวชภัณฑ์ ประจำบริษัท ครัวการบินกรุงเทพ จำกัด (สาขาดอนเมือง) โดยแสดงรายละเอียดผู้เบิก รายการ จำนวน และผู้ดูแล เพื่อใช้ในการบันทึกและตรวจสอบการใช้งานยาสามัญประจำสำนักงานให้เป็นไปตามระเบียบของบริษัท
       </div>
 
       <div style="border-top:2px solid #000; border-bottom:2px solid #000; padding:12px 0; margin-bottom:20px;">
