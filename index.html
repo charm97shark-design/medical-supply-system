@@ -302,7 +302,6 @@ body.print-mode #print-area {
   #print-area { display: block !important; width: 100%; padding: 0 !important; background: #fff; margin: 0 !important; box-shadow: none !important; }
   #print-area * { visibility: visible; font-family: 'TH Sarabun New','Sarabun',sans-serif !important; box-sizing: border-box; }
   
-  /* ให้ตารางคำนวณความกว้างอัตโนมัติ เพื่อไม่ให้คอลัมน์ชื่อยาโดนบีบ */
   #print-area table { width: 100% !important; border-collapse: collapse !important; table-layout: auto !important; page-break-inside: auto; }
   #print-area tr { page-break-inside: avoid; page-break-after: auto; }
   #print-area td, #print-area th { 
@@ -314,7 +313,6 @@ body.print-mode #print-area {
   }
   #print-area th { background-color: #f0f0f0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; border-bottom: 2px solid #000; font-weight: bold; }
   
-  /* ซ่อนเส้นประตอนพิมพ์ลงกระดาษจริง */
   .editable-field { border-bottom: 1px solid transparent !important; }
 }
 
@@ -432,7 +430,7 @@ body.print-mode #print-area {
   <div class="splash-panel">
     <div class="splash-kicker">🩺 เจ้าหน้าที่ฝ่ายปฎิบัติการ ตัวแทนทีม Safety</div>
     <div class="splash-quote">
-      "ให้ผมดูแลการเบิกยาสามัญประจำสำนักงานของพี่ๆ นะครับ! เพื่อความปลอดภัยอย่าลืมลงบันทึกนะครับ"
+      "ให้ผมดูแลการเบิกยาสามัญประจำสำนักงานของพี่ๆ นะครับ! เพื่อความปลอดภัยอย่าลืมลงบันทักนะครับ"
       <span class="signoff">จากป๊อปปี้ Duty DMK</span>
     </div>
     <div class="load-wrap" id="load-wrap">
@@ -453,7 +451,7 @@ body.print-mode #print-area {
     <div class="logo-badge">🩺</div>
     <div style="flex:1; min-width:0;">
       <h1 style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">ระบบเบิกจ่ายยาและเวชภัณฑ์</h1>
-      <p style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">ดูแลโดย คณะกรรมการความปลอดภัยและ อาชีวอนามัย ครัวการบินกรุงเทพ ดอนเมือง </p>
+      <p style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">ดูแลโดยแก๊ง Pharmi, Doc & Suppli</p>
     </div>
     <button class="btn-home" onclick="showSplash()" title="กลับหน้าแรก">🏠</button>
   </div>
@@ -575,7 +573,7 @@ function esc(str) { return String(str ?? '').replace(/[&<>"']/g, m => ({'&':'&am
 function todayISO() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
 
 /* ============================================================
-   DATE FORMATTING
+   DATE FORMATTING (FIXED TIME & DATE DISPLAY)
    ============================================================ */
 function parseThaiDate(str) {
   if (!str) return null;
@@ -608,19 +606,34 @@ function formatDisplayDate(str) {
 
 function formatDate(iso) {
   if (!iso) return '-';
-  if (String(iso).includes('/') && String(iso).length <= 10) {
-     const p = parseThaiDate(iso);
-     return p ? formatThaiDateCE(p) : iso;
+  const sIso = String(iso).trim();
+  
+  // กรณีระบุแค่วันที่ YYYY-MM-DD
+  if (/^\d{4}-\d{2}-\d{2}$/.test(sIso)) {
+    const parts = sIso.split('-');
+    const year = parseInt(parts[0], 10);
+    const month = parseInt(parts[1], 10) - 1;
+    const day = parseInt(parts[2], 10);
+    const localDate = new Date(year, month, day);
+    return formatThaiDateCE(localDate);
   }
-  const d = new Date(iso);
+  
+  if (sIso.includes('/') && sIso.length <= 10) {
+     const p = parseThaiDate(sIso);
+     return p ? formatThaiDateCE(p) : sIso;
+  }
+  
+  const d = new Date(sIso);
   if (isNaN(d.getTime())) {
-     const parsed = parseThaiDate(iso);
-     return parsed ? formatThaiDateCE(parsed) : iso;
+     const parsed = parseThaiDate(sIso);
+     return parsed ? formatThaiDateCE(parsed) : sIso;
   }
+  
   const dateStr = formatThaiDateCE(d);
   const hh = String(d.getHours()).padStart(2, '0');
   const min = String(d.getMinutes()).padStart(2, '0');
-  if (iso.includes('T') || (d.getHours() !== 0 || d.getMinutes() !== 0)) {
+  
+  if (sIso.includes('T') || sIso.includes(':')) {
       return `${dateStr} เวลา ${hh}:${min} น.`;
   }
   return dateStr;
@@ -1362,12 +1375,13 @@ async function printHistory(type) {
 }
 
 function buildHistoryPrintArea(type, records, from, to) {
-  const title = type === 'request' ? 'ประวัติการเบิกยาและเวชภัณฑ์' : 'ประวัติการนำเข้ายาและเวชภัณฑ์';
-  const headers = type === 'request'
+  const isReq = type === 'request';
+  const title = isReq ? 'รายงานประวัติการเบิกจ่ายยาและเวชภัณฑ์' : 'รายงานประวัติการนำเข้ายาและเวชภัณฑ์';
+  const headers = isReq
     ? ['วันที่เบิก','รหัสพนักงาน','ชื่อ-สกุล','ชื่อยา','จำนวน','หน่วย','ผู้ดูแล']
     : ['วันที่เวลา','ชื่อยา','จำนวน','หน่วย','ผู้นำเข้า','Lot'];
     
-  const keys = type === 'request'
+  const keys = isReq
     ? ['วันที่เบิก','รหัสพนักงาน','ชื่อ-สกุล','ชื่อยา','จำนวนที่เบิก','หน่วย','ผู้ดูแล']
     : ['วันที่เวลา','ชื่อยา','จำนวนนำเข้า','หน่วย','ผู้นำเข้า','Lot / วันหมดอายุใหม่'];
 
@@ -1380,15 +1394,18 @@ function buildHistoryPrintArea(type, records, from, to) {
     <div style="font-family:'TH Sarabun New','Sarabun',sans-serif; width:100%; box-sizing:border-box; color:#000;">
       
       <h1 style="font-family:'TH Sarabun New','Sarabun',sans-serif; font-weight:bold; color:#000; font-size:20pt; text-align:center; margin-bottom:12px; line-height:1.2;">
-        รายการยา และเวชภัณฑ์ ประจำ ครัวการบิน กรุงเทพ ดอนเมือง จำกัด
+        ${title}
       </h1>
+      <div style="font-size:16pt; font-weight:bold; text-align:center; margin-bottom:12px;">
+        บริษัท ครัวการบินกรุงเทพ จำกัด (สาขาดอนเมือง)
+      </div>
 
       <div style="font-size:14pt; line-height:1.6; text-indent:2.5em; margin-bottom:18px; text-align:justify; color:#000;">
-        เอกสารชุดนี้จัดทำขึ้นเพื่อบันทึกรายการยาและเวชภัณฑ์ที่มีอยู่ประจำบริษัทครัวการบินกรุงเทพดอนเมือง โดยแสดงรายละเอียดชื่อยา ปริมาณ วันหมดอายุ และสถานะการใช้งานปัจจุบัน เพื่อใช้ในการตรวจสอบและควบคุมสต๊อกให้ถูกต้องตามมาตรฐาน ทั้งนี้ข้อมูลจะถูกปรับปรุงและตรวจสอบเป็นระยะ เพื่อให้มั่นใจว่ายาที่ใช้ในการปฐมพยาบาลและการดูแลเบื้องต้นมีความพร้อม ปลอดภัย และสามารถนำมาใช้ได้จริงเมื่อเกิดเหตุฉุกเฉินหรือมีความจำเป็น
+        เอกสารชุดนี้จัดทำขึ้นเพื่อบันทึกประวัติการ${isReq ? 'เบิกจ่าย' : 'นำเข้า'}ยาและเวชภัณฑ์ของบริษัท ครัวการบินกรุงเทพ จำกัด (สาขาดอนเมือง) โดยแสดงรายละเอียดวันที่ รายการ และผู้เกี่ยวข้อง เพื่อใช้ในการตรวจสอบ ติดตาม และควบคุมสต๊อกให้มีความถูกต้อง โปร่งใส ตามมาตรฐานความปลอดภัยและอาชีวอนามัย
       </div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:14pt;">
-        <span style="font-weight:bold;">${title}</span>
+        <span style="font-weight:bold;">${from ? 'ตั้งแต่: ' + formatDate(from) : ''} ${to ? 'ถึง: ' + formatDate(to) : ''}</span>
         <span>พิมพ์เมื่อ: ${formatDate(new Date().toISOString())}</span>
       </div>
 
@@ -1449,11 +1466,14 @@ function printFullList() {
     <div style="font-family:'TH Sarabun New','Sarabun',sans-serif; width:100%; box-sizing:border-box; color:#000;">
       
       <h1 style="font-family:'TH Sarabun New','Sarabun',sans-serif; font-weight:bold; color:#000; font-size:20pt; text-align:center; margin-bottom:12px; line-height:1.2;">
-        รายการยา และเวชภัณฑ์ ประจำ ครัวการบิน กรุงเทพ ดอนเมือง จำกัด
+        รายการยาและเวชภัณฑ์คงคลัง
       </h1>
+      <div style="font-size:16pt; font-weight:bold; text-align:center; margin-bottom:12px;">
+        บริษัท ครัวการบินกรุงเทพ จำกัด (สาขาดอนเมือง)
+      </div>
 
       <div style="font-size:14pt; line-height:1.6; text-indent:2.5em; margin-bottom:18px; text-align:justify; color:#000;">
-        เอกสารชุดนี้จัดทำขึ้นเพื่อบันทึกรายการยาและเวชภัณฑ์ที่มีอยู่ประจำบริษัทครัวการบินกรุงเทพดอนเมือง โดยแสดงรายละเอียดชื่อยา ปริมาณ วันหมดอายุ และสถานะการใช้งานปัจจุบัน เพื่อใช้ในการตรวจสอบและควบคุมสต๊อกให้ถูกต้องตามมาตรฐาน ทั้งนี้ข้อมูลจะถูกปรับปรุงและตรวจสอบเป็นระยะ เพื่อให้มั่นใจว่ายาที่ใช้ในการปฐมพยาบาลและการดูแลเบื้องต้นมีความพร้อม ปลอดภัย และสามารถนำมาใช้ได้จริงเมื่อเกิดเหตุฉุกเฉินหรือมีความจำเป็น
+        เอกสารชุดนี้จัดทำขึ้นเพื่อบันทึกรายการยาและเวชภัณฑ์ที่มีอยู่ประจำบริษัท ครัวการบินกรุงเทพ จำกัด (สาขาดอนเมือง) โดยแสดงรายละเอียดชื่อยา ปริมาณ วันหมดอายุ และสถานะการใช้งานปัจจุบัน เพื่อใช้ในการตรวจสอบและควบคุมสต๊อกให้ถูกต้องตามมาตรฐาน ทั้งนี้ข้อมูลจะถูกปรับปรุงและตรวจสอบเป็นระยะ เพื่อให้มั่นใจว่ายาที่ใช้ในการปฐมพยาบาลและการดูแลเบื้องต้นมีความพร้อม ปลอดภัย และสามารถนำมาใช้ได้จริงเมื่อเกิดเหตุฉุกเฉิน
       </div>
 
       <div style="text-align:right; font-size:14pt; margin-bottom:10px;">
@@ -1533,7 +1553,7 @@ function printSlip() {
         <div style="color:#444;">ผู้ดูแล/จ่ายยา</div>
         <div>${esc(a.caretaker)}</div>
       </div>
-      ${a.note ? `<div style="margin-bottom:16px; font-size:14pt;"><div style="color:#444;">หมายเหตุ</div><div>${a.note}</div></div>` : ''}`;
+      ${a.note ? `<div style="margin-bottom:16px; font-size:14pt;"><div style="color:#444;">หมายเหตุ</div><div>${esc(a.note)}</div></div>` : ''}`;
   } else {
     bodyHtml = `
       <div style="display:flex; justify-content:space-between; margin-bottom:16px; font-size:14pt;">
@@ -1558,17 +1578,17 @@ function printSlip() {
     <div style="width:100%; margin:0 auto; font-family:'TH Sarabun New','Sarabun',sans-serif; color:#000; box-sizing:border-box;">
       
       <h1 style="font-family:'TH Sarabun New','Sarabun',sans-serif; font-weight:bold; color:#000; font-size:20pt; text-align:center; margin-bottom:12px; line-height:1.2;">
-        รายการยา และเวชภัณฑ์ ประจำ ครัวการบิน กรุงเทพ ดอนเมือง จำกัด
+        ${isReq ? 'ใบเบิกจ่ายยาและเวชภัณฑ์' : 'ใบนำเข้ายาและเวชภัณฑ์'}
       </h1>
+      <div style="font-size:16pt; font-weight:bold; text-align:center; margin-bottom:12px;">
+        บริษัท ครัวการบินกรุงเทพ จำกัด (สาขาดอนเมือง)
+      </div>
 
       <div style="font-size:14pt; line-height:1.6; text-indent:2.5em; margin-bottom:18px; text-align:justify; color:#000;">
-        เอกสารชุดนี้จัดทำขึ้นเพื่อบันทึกรายการเบิกยาและเวชภัณฑ์ที่มีอยู่ประจำบริษัท ครัวการบินกรุงเทพ ดอนเมือง โดยแสดงรายละเอียดชื่อยา ปริมาณ และสถานะการใช้งานปัจจุบัน เพื่อใช้ในการตรวจสอบและควบคุมสต๊อกให้ถูกต้องตามมาตรฐาน ทั้งนี้ข้อมูลจะถูกปรับปรุงและตรวจสอบเป็นระยะ เพื่อให้มั่นใจว่ายาที่ใช้ในการปฐมพยาบาลและการดูแลเบื้องต้นมีความพร้อม ปลอดภัย และสามารถนำมาใช้ได้จริงเมื่อเกิดเหตุฉุกเฉินหรือมีความจำเป็น
+        เอกสารชุดนี้จัดทำขึ้นเพื่อเป็นหลักฐานการ${isReq ? 'เบิกจ่าย' : 'นำเข้า'}ยาและเวชภัณฑ์ ประจำบริษัท ครัวการบินกรุงเทพ จำกัด (สาขาดอนเมือง) โดยแสดงรายละเอียดผู้เบิก รายการ จำนวน และผู้ดูแล เพื่อใช้ในการบันทึกและตรวจสอบการใช้งานยาสามัญประจำสำนักงานให้เป็นไปตามระเบียบของบริษัท
       </div>
 
       <div style="border-top:2px solid #000; border-bottom:2px solid #000; padding:12px 0; margin-bottom:20px;">
-        <h3 style="text-align:center; font-size:14pt; font-weight:bold; margin-bottom:10px;">
-          ${isReq ? 'ใบเบิกจ่ายยาและเวชภัณฑ์' : 'ใบนำเข้ายาและเวชภัณฑ์'}
-        </h3>
         ${bodyHtml}
       </div>
 
