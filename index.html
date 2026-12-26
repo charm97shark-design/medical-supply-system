@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <title>ระบบเบิกจ่ายยาและเวชภัณฑ์ | ครัวการบินกรุงเทพดอนเมือง</title>
+<!-- ไอคอนแอปเวลา "เพิ่มลงหน้าจอหลัก" -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0B3D62">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="เบิกยา DMK">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -161,6 +169,70 @@ details.category-details { margin-bottom: 12px; }
 .cart-remove{background:none; border:none; color:var(--red); font-size:18px; padding:4px 6px;}
 .cart-empty{text-align:center; padding:20px; color:var(--muted); font-size:13px; border:1.5px dashed var(--border); border-radius:13px;}
 
+/* ---------- QTY STEPPER ---------- */
+.qty-stepper{display:flex; align-items:center; border:1.5px solid var(--border); border-radius:11px; overflow:hidden; background:#fff; flex-shrink:0;}
+.qty-stepper button{width:36px; height:38px; border:none; background:#fff; color:var(--navy); font-size:20px; font-weight:600; line-height:1; display:flex; align-items:center; justify-content:center;}
+.qty-stepper button:active{background:var(--sky-light);}
+.qty-stepper button:disabled{color:var(--border); cursor:not-allowed;}
+.qty-stepper input{width:40px; height:38px; border:none; border-left:1px solid var(--border); border-right:1px solid var(--border); text-align:center; font-family:'JetBrains Mono',monospace; font-weight:600; font-size:15px; color:var(--text); -moz-appearance:textfield; appearance:textfield;}
+.qty-stepper input::-webkit-outer-spin-button, .qty-stepper input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0;}
+.qty-stepper input:focus{outline:none; background:var(--sky-light);}
+
+/* ---------- MED ITEM: เบิกไม่ได้ ---------- */
+.med-item.disabled{opacity:.5; filter:grayscale(.7); cursor:not-allowed; background:var(--bg);}
+.med-item.disabled:hover{box-shadow:none; border-color:var(--border);}
+.med-item.disabled:active{transform:none;}
+
+/* ---------- NAV BADGE ---------- */
+.nav-btn{position:relative;}
+.nav-badge{position:absolute; top:3px; left:calc(50% + 5px); min-width:18px; height:18px; padding:0 5px; border-radius:9px; background:var(--red); color:#fff; font-size:11px; font-weight:700; font-family:'JetBrains Mono',monospace; display:none; align-items:center; justify-content:center; box-shadow:0 0 0 2px #fff;}
+.nav-badge.show{display:flex; animation:popIn .3s ease;}
+
+/* ---------- STICKY SUBMIT BAR ---------- */
+#sticky-submit{position:fixed; left:0; right:0; bottom:58px; z-index:49; padding:0 12px 10px; display:none; pointer-events:none;}
+#sticky-submit.show{display:block; animation:fadeSlideUp .25s ease;}
+.sticky-inner{pointer-events:auto; max-width:896px; margin:0 auto; background:var(--navy); color:#fff; border-radius:16px; padding:10px 10px 10px 16px; display:flex; align-items:center; gap:12px; box-shadow:var(--shadow-lg);}
+.sticky-info{flex:1; min-width:0; font-size:13.5px; line-height:1.35;}
+.sticky-info b{font-family:'Kanit',sans-serif; font-weight:600; font-size:15px;}
+.sticky-info span{display:block; color:#B9D3E8; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.sticky-inner .btn{flex-shrink:0; padding:11px 18px;}
+body.has-sticky{padding-bottom:150px;}
+
+/* ---------- AED CALL BUTTON ---------- */
+.aed-call{display:inline-flex; align-items:center; gap:6px; margin-top:10px; background:#fff; color:var(--red); font-family:'Kanit',sans-serif; font-weight:600; font-size:14px; padding:8px 16px; border-radius:999px; text-decoration:none; box-shadow:0 3px 10px rgba(0,0,0,0.15);}
+.aed-call:active{transform:scale(0.97);}
+
+/* ---------- SKELETON LOADING ---------- */
+.skel{background:linear-gradient(90deg,#E6EDF4 25%,#F5F8FB 50%,#E6EDF4 75%); background-size:200% 100%; animation:skelShine 1.2s linear infinite; border-radius:8px;}
+@keyframes skelShine{0%{background-position:200% 0;} 100%{background-position:-200% 0;}}
+.skel-row{display:flex; align-items:center; gap:12px; padding:12px; border:1px solid var(--border); border-radius:13px; margin-bottom:8px; background:#fff;}
+.skel-thumb{width:38px; height:38px; border-radius:11px; flex-shrink:0;}
+.skel-line{height:12px; margin:5px 0;}
+.skel-num{width:44px; height:18px; flex-shrink:0;}
+.skel-stat{height:74px; border-radius:13px;}
+
+/* ---------- SUCCESS ANIMATION ---------- */
+.success-wrap{text-align:center; padding:4px 4px 0; position:relative; overflow:hidden;}
+.success-mascot{width:220px; height:200px; margin:0 auto; display:flex; align-items:flex-end; justify-content:center; font-size:72px; animation:mascotIn .7s cubic-bezier(.34,1.56,.64,1) both;}
+.success-mascot img{max-width:100%; max-height:100%; object-fit:contain; filter:drop-shadow(0 10px 18px rgba(11,61,98,0.22)); animation:floatUp 3.2s ease-in-out 1s infinite;}
+.success-check{width:58px; height:58px; margin:-20px auto 10px; position:relative; z-index:1; border-radius:50%; box-shadow:0 0 0 5px #fff, 0 8px 18px rgba(46,158,109,0.35); animation:popIn .45s ease .35s both;}
+.success-check svg{width:100%; height:100%; display:block;}
+.success-check circle{fill:var(--green);}
+.success-check path{fill:none; stroke:#fff; stroke-width:5; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:36; stroke-dashoffset:36; animation:drawCheck .4s ease .75s forwards;}
+.success-title{font-size:21px; color:var(--green); margin-bottom:6px; animation:fadeSlideUp .4s ease .55s both;}
+.success-msg{font-size:14.5px; line-height:1.7; color:var(--text); animation:fadeSlideUp .4s ease .65s both;}
+.success-ref{display:inline-block; margin-top:10px; background:var(--sky-light); color:var(--navy); font-family:'JetBrains Mono',monospace; font-size:12.5px; font-weight:600; padding:5px 12px; border-radius:999px; animation:fadeSlideUp .4s ease .75s both;}
+.success-sign{margin-top:10px; color:var(--sky); font-family:'Kanit',sans-serif; font-weight:600; font-size:13px; animation:fadeSlideUp .4s ease .85s both;}
+.success-burst span{position:absolute; font-size:20px; opacity:0; animation:burst 1.6s ease-out forwards;}
+@keyframes mascotIn{0%{opacity:0; transform:translateY(40px) scale(.6);} 100%{opacity:1; transform:none;}}
+@keyframes drawCheck{to{stroke-dashoffset:0;}}
+@keyframes burst{0%{opacity:0; transform:translate(0,20px) scale(.5);} 25%{opacity:1;} 100%{opacity:0; transform:translate(var(--dx,0),-70px) scale(1.1) rotate(15deg);}}
+@media (prefers-reduced-motion: reduce){
+  .success-wrap *, .success-wrap *::before{animation:none !important; opacity:1 !important;}
+  .success-check path{stroke-dashoffset:0;}
+  .success-burst{display:none;}
+}
+
 /* ---------- KNOWLEDGE CARD ---------- */
 .know-card{background:#fff; border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:10px; display:flex; gap:12px; cursor:pointer; transition:box-shadow .15s;}
 .know-card:hover{box-shadow:var(--shadow);}
@@ -272,7 +344,7 @@ td{padding:9px 10px; border-bottom:1px solid var(--border); vertical-align:middl
 
 /* โหมดแสดงตัวอย่างหน้า A4 บนจอก่อนพิมพ์ */
 body.print-mode { background: #525659; overflow-y: auto; padding-bottom: 0; font-family: 'TH Sarabun New','Sarabun',sans-serif; }
-body.print-mode #content, body.print-mode .topbar, body.print-mode .bottom-nav, body.print-mode #aed-banner { display: none !important; }
+body.print-mode #content, body.print-mode .topbar, body.print-mode .bottom-nav, body.print-mode #aed-banner, body.print-mode #sticky-submit { display: none !important; }
 body.print-mode #print-area { 
   display: block !important; 
   background: #fff; 
@@ -321,83 +393,79 @@ body.print-mode #print-area {
   .bottom-nav{max-width:920px; left:50%; transform:translateX(-50%); border-radius:18px 18px 0 0; border:1px solid var(--border); border-bottom:none;}
 }
 
-/* ---------- WELCOME SPLASH ---------- */
-#splash-screen{
-  position:fixed; inset:0; z-index:500; overflow:hidden;
-  background:
-    radial-gradient(1000px 600px at 20% -10%, rgba(247,168,184,0.3) 0%, transparent 60%),
-    radial-gradient(900px 500px at 110% 20%, rgba(135,206,235,0.3) 0%, transparent 60%),
-    radial-gradient(1000px 700px at 50% 120%, rgba(168,228,204,0.25) 0%, transparent 60%),
-    linear-gradient(180deg, var(--navy-dark) 0%, var(--navy) 55%, #061c30 100%);
-  display:flex; flex-direction:column; opacity:1; transition:opacity .4s ease, transform .4s ease;
+/* ---------- WELCOME SPLASH: boarding pass on the DMK runway ---------- */
+:root{ --hivis:#D8F23C; --night:#061A2C; }
+#splash-screen{position:fixed; inset:0; z-index:500; overflow:hidden; background:linear-gradient(180deg,#0A3557 0%,#11507D 36%,#1A6294 42.2%,#0E3658 42.25%,#061A2C 100%); color:#fff; display:flex; flex-direction:column; transition:opacity .45s ease, transform .45s ease;}
+#splash-screen.hide{opacity:0; transform:scale(1.015); pointer-events:none;}
+.runway{position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; overflow:visible;}
+.nw{display:inline-block;}
+.edge-light{animation:rabbit 2.6s ease-in-out infinite; opacity:.45;}
+@keyframes rabbit{0%,100%{opacity:.45;} 12%{opacity:1;} 30%{opacity:.45;}}
+
+.splash-shell{position:relative; z-index:1; flex:1; min-height:0; width:100%; max-width:460px; margin:0 auto; display:flex; flex-direction:column;}
+.splash-top{padding:calc(22px + env(safe-area-inset-top)) 26px 0;}
+.splash-org{display:flex; align-items:center; gap:10px; font-size:13.5px; color:#B4CBDE; letter-spacing:.01em;}
+.splash-org .mark{width:30px; height:30px; border-radius:9px; background:rgba(255,255,255,.1); display:grid; place-items:center; font-size:15px;}
+.splash-title{font-family:'Kanit',sans-serif; font-weight:600; color:#fff; font-size:clamp(34px, 10.4vw, 46px); line-height:1.06; letter-spacing:-.012em; margin-top:26px; max-width:8.4em;}
+.splash-sub{margin-top:12px; font-size:15px; line-height:1.6; color:#C6D8E7; max-width:21em;}
+
+.splash-stage{position:relative; flex:1; min-height:120px; display:flex; justify-content:flex-end; align-items:flex-end; padding-right:2%;}
+.splash-stage img{display:block; height:100%; max-height:600px; width:auto; max-width:82%; object-fit:contain; object-position:bottom right; margin-bottom:-78px; filter:drop-shadow(0 22px 30px rgba(0,0,0,.38)); animation:poppyIn .9s cubic-bezier(.2,.75,.25,1) .1s both;}
+@keyframes poppyIn{from{opacity:0; transform:translateY(28px);} to{opacity:1; transform:none;}}
+
+.ticket{position:relative; z-index:2; margin:0 14px calc(14px + env(safe-area-inset-bottom)); background:#fff; color:var(--text); border-radius:20px; box-shadow:0 28px 50px rgba(0,0,0,.42); animation:ticketIn .75s cubic-bezier(.2,.75,.25,1) .3s both;}
+@keyframes ticketIn{from{opacity:0; transform:translateY(40px);} to{opacity:1; transform:none;}}
+.ticket-main{padding:20px 22px 18px;}
+.route{display:grid; grid-template-columns:auto 1fr auto; align-items:start; gap:14px;}
+.route .end:last-child{text-align:right;}
+.route .code{font-family:'Kanit',sans-serif; font-weight:600; font-size:36px; line-height:1; color:var(--navy); letter-spacing:.03em;}
+.route .place{margin-top:5px; font-size:12.5px; color:var(--muted); white-space:nowrap;}
+.route .path{position:relative; height:2px; margin-top:17px; background:repeating-linear-gradient(90deg, #C9D7E4 0 5px, transparent 5px 10px);}
+.route .path svg{position:absolute; left:50%; top:50%; width:22px; height:22px; transform:translate(-50%,-50%); background:#fff; padding:0 3px; box-sizing:content-box; fill:var(--navy);}
+.ticket-quote{margin-top:18px; font-size:14.5px; line-height:1.7; color:#2A4058;}
+.ticket-quote cite{display:block; margin-top:6px; font-style:normal; font-size:12.5px; color:var(--muted);}
+.ticket-stub{position:relative; padding:18px 22px 20px; border-top:2px dashed #DCE6F0;}
+.ticket-stub::before, .ticket-stub::after{content:''; position:absolute; top:-12px; width:22px; height:22px; border-radius:50%; background:var(--night);}
+.ticket-stub::before{left:-11px;} .ticket-stub::after{right:-11px;}
+
+.enter-btn{position:relative; isolation:isolate; overflow:hidden; width:100%; height:56px; border:none; border-radius:14px; background:#EDF2F7; color:var(--navy); font-family:'Kanit',sans-serif; font-weight:600; font-size:16.5px; letter-spacing:.01em; transition:box-shadow .3s ease, transform .1s ease;}
+.enter-btn .fill{position:absolute; inset:0 auto 0 0; width:var(--p, 4%); background:var(--hivis); z-index:-1; transition:width .55s cubic-bezier(.4,0,.2,1);}
+.enter-btn:disabled{cursor:progress;}
+.enter-btn.ready{box-shadow:0 12px 26px rgba(216,242,60,.3);}
+.enter-btn.ready:active{transform:scale(.98);}
+.enter-btn:focus-visible{outline:3px solid var(--sky); outline-offset:3px;}
+.enter-btn .pct{font-family:'JetBrains Mono',monospace; font-weight:600; font-size:13px; margin-left:6px; opacity:.7;}
+
+@media (max-height:700px){
+  .splash-title{margin-top:16px; font-size:32px;}
+  .splash-sub{font-size:14px;}
+  .ticket-quote{display:none;}
 }
-#splash-screen.hide{opacity:0; transform:translateY(-16px); pointer-events:none;}
-.splash-nav{
-  position:absolute; top:16px; left:16px; right:16px; z-index:5;
-  display:flex; align-items:center; justify-content:space-between;
-  background:rgba(255,255,255,0.10); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
-  border:1px solid rgba(255,255,255,0.16); border-radius:999px; padding:9px 9px 9px 18px;
-  animation:fadeSlideUp .5s ease .05s both;
-}
-.splash-nav-logo{display:flex; align-items:center; gap:8px; color:#fff; font-family:'Kanit',sans-serif; font-weight:600; font-size:13.5px; letter-spacing:.01em;}
-.splash-nav-logo .dot{width:8px; height:8px; border-radius:50%; background:#A8E4CC; box-shadow:0 0 8px #A8E4CC;}
-.splash-hero{position:relative; z-index:3; text-align:center; padding:78px 22px 0; flex-shrink:0;}
-.splash-hero-title{
-  font-family:'Kanit',sans-serif; font-weight:600; color:#fff; font-size:34px; line-height:1.15;
-  letter-spacing:-0.02em; animation:fadeSlideUp .55s ease .12s both;
-}
-.splash-hero-title .accent{color:#A8E4CC;}
-.splash-hero-sub{
-  color:#C7DDEE; font-size:13.5px; line-height:1.6; max-width:320px; margin:12px auto 0;
-  animation:fadeSlideUp .55s ease .18s both;
-}
-.mascot-wrap{
-  position:relative; z-index:2; flex:1; min-height:0; width:100%;
-  display:flex; align-items:flex-end; justify-content:center; margin-top:8px;
-  animation:fadeSlideUp .6s ease .22s both;
-}
-.mascot-wrap img{max-width:300px; width:80%; height:auto; max-height:100%; object-fit:contain; filter:drop-shadow(0 20px 34px rgba(0,0,0,0.3)); animation:floatUp 4.2s ease-in-out .8s infinite;}
-.splash-panel{
-  position:relative; z-index:4; margin:0 12px calc(12px + env(safe-area-inset-bottom));
-  background:rgba(8,41,68,0.55); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
-  border:1px solid rgba(255,255,255,0.14); border-radius:22px; padding:18px 20px;
-  animation:fadeSlideUp .5s ease .3s both;
-}
-.splash-kicker{display:flex; align-items:center; gap:7px; color:#A8E4CC; font-size:13px; font-weight:700; font-family:'Kanit',sans-serif; margin-bottom:8px;}
-.splash-quote{color:#EAF3FA; font-size:13px; line-height:1.7; margin-bottom:14px;}
-.splash-quote .signoff{display:block; margin-top:4px; color:#A8E4CC; font-weight:600; font-family:'Kanit',sans-serif; font-size:12px;}
-.splash-cta-row{display:flex; align-items:center; gap:16px; flex-wrap:wrap;}
-.btn-pill{border-radius:999px !important; padding:13px 26px !important; box-shadow:0 10px 26px rgba(62,146,204,0.45) !important;}
-.load-wrap{margin-bottom:14px;}
-.load-label{display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; font-size:12px; color:#B9D3E8; font-weight:500;}
-.load-label .load-pct{font-family:'JetBrains Mono',monospace; font-weight:600; color:#A8E4CC;}
-.load-bar-track{width:100%; height:8px; border-radius:20px; background:rgba(255,255,255,0.14); overflow:hidden; position:relative; box-shadow:inset 0 1px 3px rgba(0,0,0,0.25);}
-.load-bar-fill{height:100%; width:4%; border-radius:20px; background:linear-gradient(90deg,#87CEEB,#A8E4CC); transition:width .5s cubic-bezier(.4,0,.2,1); position:relative; overflow:hidden;}
-.load-bar-fill::after{
-  content:''; position:absolute; inset:0;
-  background:linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.55) 50%, transparent 70%);
-  background-size:200% 100%; animation:shimmer 1.4s linear infinite;
-}
-@keyframes shimmer{0%{background-position:200% 0;} 100%{background-position:-200% 0;}}
+
 #top-loader{position:fixed; top:0; left:0; right:0; height:3px; z-index:600; pointer-events:none;}
 #top-loader-bar{height:100%; width:0%; background:linear-gradient(90deg,var(--sky),#A8E4CC); box-shadow:0 0 10px rgba(62,146,204,0.7); opacity:0; transition:width .35s ease, opacity .3s ease;}
 
 @keyframes floatUp{0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);}}
 @keyframes fadeSlideUp{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);}}
 @keyframes popIn{0%{opacity:0; transform:scale(.85);} 70%{transform:scale(1.03);} 100%{opacity:1; transform:scale(1);}}
-@keyframes drift{0%{transform:translate(0,0) rotate(0deg); opacity:.55;} 50%{opacity:.9;} 100%{transform:translate(var(--dx,14px),-26px) rotate(12deg); opacity:.2;}}
 
-.splash-particles{position:absolute; inset:0; overflow:hidden; z-index:1; pointer-events:none;}
-.splash-particles span{
-  position:absolute; font-size:20px; opacity:.35; animation:drift 6s ease-in-out infinite;
-}
+/* ---------- IN-APP MOTION (ตอบสนองเมื่อผู้ใช้กด) ---------- */
+#content.view-enter{animation:viewIn .24s ease-out;}
+@keyframes viewIn{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+.med-item.just-added{animation:addedFlash .7s ease-out;}
+@keyframes addedFlash{0%{background:#DCEEFC; box-shadow:0 0 0 2px var(--sky);} 100%{background:#fff; box-shadow:0 0 0 0 rgba(62,146,204,0);}}
+.cart-item.enter{animation:cartIn .28s cubic-bezier(.2,.8,.3,1);}
+@keyframes cartIn{from{opacity:0; transform:translateY(-6px) scale(.98);} to{opacity:1; transform:none;}}
+.cart-item.leaving{transition:opacity .18s ease, transform .18s ease; opacity:0; transform:translateX(14px);}
+.qty-stepper input.tick{animation:qtyTick .22s ease-out;}
+@keyframes qtyTick{0%{transform:scale(1.25); color:var(--sky);} 100%{transform:scale(1);}}
+.nav-badge.bump{animation:badgeBump .32s ease-out;}
+@keyframes badgeBump{0%{transform:scale(1);} 40%{transform:scale(1.35);} 100%{transform:scale(1);}}
+.modal-overlay .modal{transition:transform .26s cubic-bezier(.2,.8,.3,1);}
 
-@media(min-height:740px){
-  .splash-hero{padding-top:96px;}
-  .mascot-wrap img{max-width:380px;}
-}
-@media(min-width:520px){
-  .splash-panel{max-width:420px; margin-left:auto; margin-right:auto;}
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important;}
+  .edge-light{opacity:.6;}
 }
 </style>
 </head>
@@ -406,42 +474,35 @@ body.print-mode #print-area {
 <div id="top-loader"><div id="top-loader-bar"></div></div>
 
 <div id="splash-screen">
-  <div class="splash-particles">
-    <span style="left:12%; top:16%; animation-delay:0s; --dx:18px;">💊</span>
-    <span style="left:85%; top:12%; animation-delay:1.1s; --dx:-16px;">💧</span>
-    <span style="left:18%; top:56%; animation-delay:2.2s; --dx:12px;">🩹</span>
-    <span style="left:90%; top:48%; animation-delay:0.6s; --dx:-14px;">✨</span>
-    <span style="left:50%; top:6%; animation-delay:1.7s; --dx:10px;">💙</span>
-  </div>
-
-  <nav class="splash-nav">
-    <div class="splash-nav-logo"><span class="dot"></span> ระบบเบิกยา · ครัวการบินดอนเมือง</div>
-  </nav>
-
-  <div class="splash-hero">
-    <h1 class="splash-hero-title">Safety เริ่มต้นที่<br><span class="accent">พวกเรา</span></h1>
-    <p class="splash-hero-sub">ระบบเบิกจ่ายยาและเวชภัณฑ์ เพื่อความปลอดภัยและอาชีวอนามัยของทุกคน</p>
-  </div>
-
-  <div class="mascot-wrap">
-    <img src="https://drive.google.com/thumbnail?id=1iVVa9gzjnA_uX87ZNCMZcgNJueHo09VT&sz=w800" alt="แก๊งอาชีวอนามัย Pharmi Doc Suppli">
-  </div>
-
-  <div class="splash-panel">
-    <div class="splash-kicker">🩺 เจ้าหน้าที่ฝ่ายปฎิบัติการ ตัวแทนทีม Safety</div>
-    <div class="splash-quote">
-      "ให้ผมดูแลการเบิกยาสามัญประจำสำนักงานของพี่ๆ นะครับ! เพื่อความปลอดภัยอย่าลืมลงบันทักนะครับ"
-      <span class="signoff">จากป๊อปปี้ Duty DMK</span>
+  <svg class="runway" viewBox="0 0 400 900" preserveAspectRatio="xMidYMid meet" overflow="visible" aria-hidden="true"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A3557"/><stop offset=".36" stop-color="#11507D"/><stop offset=".422" stop-color="#1A6294"/><stop offset=".4225" stop-color="#0E3658"/><stop offset="1" stop-color="#061A2C"/></linearGradient><radialGradient id="haze" cx=".5" cy=".42" r=".5"><stop offset="0" stop-color="#5FA8D8" stop-opacity=".2"/><stop offset="1" stop-color="#5FA8D8" stop-opacity="0"/></radialGradient></defs><rect x="-3000" width="6400" height="900" fill="url(#sky)"/><ellipse cx="200" cy="380" rx="520" ry="80" fill="url(#haze)"/><polygon points="194,380 206,380 450,900 -50,900" fill="#0C2E4B" opacity=".75"/><polygon points="196.0,773.9 204.0,773.9 205.1,900.0 194.9,900.0" fill="#E8F1F8" opacity="0.35"/><polygon points="197.3,619.6 202.7,619.6 203.0,661.1 197.0,661.1" fill="#E8F1F8" opacity="0.24"/><polygon points="197.9,552.2 202.1,552.2 202.3,572.6 197.7,572.6" fill="#E8F1F8" opacity="0.19"/><polygon points="198.2,514.4 201.8,514.4 201.9,526.5 198.1,526.5" fill="#E8F1F8" opacity="0.17"/><polygon points="198.4,490.2 201.6,490.2 201.6,498.2 198.4,498.2" fill="#E8F1F8" opacity="0.16"/><polygon points="198.6,473.4 201.4,473.4 201.5,479.0 198.5,479.0" fill="#E8F1F8" opacity="0.15"/><polygon points="198.7,461.0 201.3,461.0 201.3,465.2 198.7,465.2" fill="#E8F1F8" opacity="0.14"/><polygon points="198.8,451.5 201.2,451.5 201.2,454.8 198.8,454.8" fill="#E8F1F8" opacity="0.14"/><polygon points="198.8,444.0 201.2,444.0 201.2,446.7 198.8,446.7" fill="#E8F1F8" opacity="0.13"/><polygon points="198.9,438.0 201.1,438.0 201.1,440.1 198.9,440.1" fill="#E8F1F8" opacity="0.13"/><polygon points="198.9,433.0 201.1,433.0 201.1,434.7 198.9,434.7" fill="#E8F1F8" opacity="0.13"/><polygon points="199.0,428.7 201.0,428.7 201.0,430.2 199.0,430.2" fill="#E8F1F8" opacity="0.12"/><polygon points="199.0,425.1 201.0,425.1 201.0,426.4 199.0,426.4" fill="#E8F1F8" opacity="0.12"/><polygon points="199.0,422.0 201.0,422.0 201.0,423.2 199.0,423.2" fill="#E8F1F8" opacity="0.12"/><polygon points="199.1,419.3 200.9,419.3 200.9,420.3 199.1,420.3" fill="#E8F1F8" opacity="0.12"/><polygon points="199.1,417.0 200.9,417.0 200.9,417.8 199.1,417.8" fill="#E8F1F8" opacity="0.12"/><polygon points="199.1,414.9 200.9,414.9 200.9,415.6 199.1,415.6" fill="#E8F1F8" opacity="0.12"/><polygon points="199.1,413.0 200.9,413.0 200.9,413.7 199.1,413.7" fill="#E8F1F8" opacity="0.12"/><polygon points="199.1,411.3 200.9,411.3 200.9,411.9 199.1,411.9" fill="#E8F1F8" opacity="0.12"/><polygon points="199.1,409.8 200.9,409.8 200.9,410.3 199.1,410.3" fill="#E8F1F8" opacity="0.11"/><polygon points="199.2,408.4 200.8,408.4 200.8,408.9 199.2,408.9" fill="#E8F1F8" opacity="0.11"/><polygon points="199.2,407.1 200.8,407.1 200.8,407.6 199.2,407.6" fill="#E8F1F8" opacity="0.11"/><polygon points="199.2,406.0 200.8,406.0 200.8,406.4 199.2,406.4" fill="#E8F1F8" opacity="0.11"/><polygon points="199.2,404.9 200.8,404.9 200.8,405.3 199.2,405.3" fill="#E8F1F8" opacity="0.11"/><polygon points="199.2,403.9 200.8,403.9 200.8,404.3 199.2,404.3" fill="#E8F1F8" opacity="0.11"/><polygon points="199.2,403.0 200.8,403.0 200.8,403.4 199.2,403.4" fill="#E8F1F8" opacity="0.11"/><polygon points="199.2,402.2 200.8,402.2 200.8,402.5 199.2,402.5" fill="#E8F1F8" opacity="0.11"/><polygon points="199.2,401.4 200.8,401.4 200.8,401.7 199.2,401.7" fill="#E8F1F8" opacity="0.11"/><polygon points="199.2,400.7 200.8,400.7 200.8,401.0 199.2,401.0" fill="#E8F1F8" opacity="0.11"/><polygon points="199.2,400.0 200.8,400.0 200.8,400.3 199.2,400.3" fill="#E8F1F8" opacity="0.11"/><polygon points="199.2,399.4 200.8,399.4 200.8,399.6 199.2,399.6" fill="#E8F1F8" opacity="0.11"/><polygon points="199.2,398.8 200.8,398.8 200.8,399.0 199.2,399.0" fill="#E8F1F8" opacity="0.11"/><polygon points="199.2,398.2 200.8,398.2 200.8,398.4 199.2,398.4" fill="#E8F1F8" opacity="0.11"/><polygon points="199.2,397.7 200.8,397.7 200.8,397.9 199.2,397.9" fill="#E8F1F8" opacity="0.11"/><polygon points="199.3,397.2 200.7,397.2 200.8,397.4 199.2,397.4" fill="#E8F1F8" opacity="0.11"/><g class="edge-light" style="animation-delay:1.82s"><circle cx="-42.0" cy="900.0" r="13.1" fill="#FFE7A3" opacity=".14"/><circle cx="-42.0" cy="900.0" r="4.1" fill="#FFF3CF"/></g><g class="edge-light" style="animation-delay:1.82s"><circle cx="442.0" cy="900.0" r="13.1" fill="#FFE7A3" opacity=".14"/><circle cx="442.0" cy="900.0" r="4.1" fill="#FFF3CF"/></g><g class="edge-light" style="animation-delay:1.68s"><circle cx="61.7" cy="677.1" r="8.5" fill="#FFE7A3" opacity=".14"/><circle cx="61.7" cy="677.1" r="2.6" fill="#FFF3CF"/></g><g class="edge-light" style="animation-delay:1.68s"><circle cx="338.3" cy="677.1" r="8.5" fill="#FFE7A3" opacity=".14"/><circle cx="338.3" cy="677.1" r="2.6" fill="#FFF3CF"/></g><g class="edge-light" style="animation-delay:1.54s"><circle cx="103.2" cy="588.0" r="6.6" fill="#FFE7A3" opacity=".14"/><circle cx="103.2" cy="588.0" r="2.1" fill="#FFF3CF"/></g><g class="edge-light" style="animation-delay:1.54s"><circle cx="296.8" cy="588.0" r="6.6" fill="#FFE7A3" opacity=".14"/><circle cx="296.8" cy="588.0" r="2.1" fill="#FFF3CF"/></g><g class="edge-light" style="animation-delay:1.40s"><circle cx="125.5" cy="540.0" r="5.6" fill="#FFE7A3" opacity=".14"/><circle cx="125.5" cy="540.0" r="1.7" fill="#FFF3CF"/></g><g class="edge-light" style="animation-delay:1.40s"><circle cx="274.5" cy="540.0" r="5.6" fill="#FFE7A3" opacity=".14"/><circle cx="274.5" cy="540.0" r="1.7" fill="#FFF3CF"/></g><g class="edge-light" style="animation-delay:1.26s"><circle cx="139.5" cy="510.0" r="5.0" fill="#FFE7A3" opacity=".14"/><circle cx="139.5" cy="510.0" r="1.5" fill="#FFF3CF"/></g><g class="edge-light" style="animation-delay:1.26s"><circle cx="260.5" cy="510.0" r="5.0" fill="#FFE7A3" opacity=".14"/><circle cx="260.5" cy="510.0" r="1.5" fill="#FFF3CF"/></g><g class="edge-light" style="animation-delay:1.12s"><circle cx="149.1" cy="489.5" r="4.5" fill="#FFE7A3" opacity=".14"/><circle cx="149.1" cy="489.5" r="1.4" fill="#FFF3CF"/></g><g class="edge-light" style="animation-delay:1.12s"><circle cx="250.9" cy="489.5" r="4.5" fill="#FFE7A3" opacity=".14"/><circle cx="250.9" cy="489.5" r="1.4" fill="#FFF3CF"/></g><g class="edge-light" style="animation-delay:0.98s"><circle cx="156.0" cy="474.5" r="4.2" fill="#FFE7A3" opacity=".14"/><circle cx="156.0" cy="474.5" r="1.3" fill="#FFF3CF"/></g><g class="edge-light" style="animation-delay:0.98s"><circle cx="244.0" cy="474.5" r="4.2" fill="#FFE7A3" opacity=".14"/><circle cx="244.0" cy="474.5" r="1.3" fill="#FFF3CF"/></g><g class="edge-light" style="animation-delay:0.84s"><circle cx="161.3" cy="463.2" r="4.0" fill="#FFE7A3" opacity=".14"/><circle cx="161.3" cy="463.2" r="1.2" fill="#FFF3CF"/></g><g class="edge-light" style="animation-delay:0.84s"><circle cx="238.7" cy="463.2" r="4.0" fill="#FFE7A3" opacity=".14"/><circle cx="238.7" cy="463.2" r="1.2" fill="#FFF3CF"/></g><g class="edge-light" style="animation-delay:0.70s"><circle cx="165.4" cy="454.3" r="3.8" fill="#FFE7A3" opacity=".14"/><circle cx="165.4" cy="454.3" r="1.2" fill="#FFF3CF"/></g><g class="edge-light" style="animation-delay:0.70s"><circle cx="234.6" cy="454.3" r="3.8" fill="#FFE7A3" opacity=".14"/><circle cx="234.6" cy="454.3" r="1.2" fill="#FFF3CF"/></g><g class="edge-light" style="animation-delay:0.56s"><circle cx="168.8" cy="447.1" r="3.6" fill="#FFE7A3" opacity=".14"/><circle cx="168.8" cy="447.1" r="1.1" fill="#FFF3CF"/></g><g class="edge-light" style="animation-delay:0.56s"><circle cx="231.2" cy="447.1" r="3.6" fill="#FFE7A3" opacity=".14"/><circle cx="231.2" cy="447.1" r="1.1" fill="#FFF3CF"/></g><g class="edge-light" style="animation-delay:0.42s"><circle cx="171.5" cy="441.2" r="3.5" fill="#FFE7A3" opacity=".14"/><circle cx="171.5" cy="441.2" r="1.1" fill="#FFF3CF"/></g><g class="edge-light" style="animation-delay:0.42s"><circle cx="228.5" cy="441.2" r="3.5" fill="#FFE7A3" opacity=".14"/><circle cx="228.5" cy="441.2" r="1.1" fill="#FFF3CF"/></g><g class="edge-light" style="animation-delay:0.28s"><circle cx="173.8" cy="436.2" r="3.4" fill="#FFE7A3" opacity=".14"/><circle cx="173.8" cy="436.2" r="1.1" fill="#FFF3CF"/></g><g class="edge-light" style="animation-delay:0.28s"><circle cx="226.2" cy="436.2" r="3.4" fill="#FFE7A3" opacity=".14"/><circle cx="226.2" cy="436.2" r="1.1" fill="#FFF3CF"/></g><g class="edge-light" style="animation-delay:0.14s"><circle cx="175.8" cy="432.0" r="3.3" fill="#FFE7A3" opacity=".14"/><circle cx="175.8" cy="432.0" r="1.0" fill="#FFF3CF"/></g><g class="edge-light" style="animation-delay:0.14s"><circle cx="224.2" cy="432.0" r="3.3" fill="#FFE7A3" opacity=".14"/><circle cx="224.2" cy="432.0" r="1.0" fill="#FFF3CF"/></g><g class="edge-light" style="animation-delay:0.00s"><circle cx="177.5" cy="428.4" r="3.3" fill="#FFE7A3" opacity=".14"/><circle cx="177.5" cy="428.4" r="1.0" fill="#FFF3CF"/></g><g class="edge-light" style="animation-delay:0.00s"><circle cx="222.5" cy="428.4" r="3.3" fill="#FFE7A3" opacity=".14"/><circle cx="222.5" cy="428.4" r="1.0" fill="#FFF3CF"/></g></svg>
+  <div class="splash-shell">
+    <div class="splash-top">
+      <div class="splash-org"><span class="mark">🩺</span>ครัวการบินกรุงเทพ สาขาดอนเมือง</div>
+      <h1 class="splash-title"><span class="nw">Safety เริ่มต้นที่</span> <span class="nw">พวกเรา</span></h1>
+      <p class="splash-sub"><span class="nw">เบิกยาสามัญและเวชภัณฑ์ประจำสำนักงาน</span> <span class="nw">บันทึกทุกครั้งเพื่อความปลอดภัยของทุกคน</span></p>
     </div>
-    <div class="load-wrap" id="load-wrap">
-      <div class="load-label">
-        <span id="load-text">กำลังเตรียมระบบ...</span>
-        <span class="load-pct" id="load-pct">0%</span>
+
+    <div class="splash-stage">
+      <!-- ภาพจาก Google Drive ถ้าโหลดไม่ได้จะใช้ไฟล์ img/poppy-welcome.webp แทน -->
+      <img src="https://drive.google.com/thumbnail?id=1Hu_PHMvIQA4Lm6pIAZciKxqyDqgZPsHp&sz=w1000" data-alt="https://lh3.googleusercontent.com/d/1Hu_PHMvIQA4Lm6pIAZciKxqyDqgZPsHp=w1000|img/poppy-welcome.webp" referrerpolicy="no-referrer" onerror="imgError(this)" alt="ป๊อปปี้ เจ้าหน้าที่ทีม Safety">
+    </div>
+
+    <div class="ticket">
+      <div class="ticket-main">
+        <div class="route">
+          <div class="end"><div class="code">DMK</div><div class="place">ครัวการบินดอนเมือง</div></div>
+          <div class="path"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90 12 12)"/></svg></div>
+          <div class="end"><div class="code">SAFE</div><div class="place">ปลอดภัยทุกกะ</div></div>
+        </div>
+        <p class="ticket-quote"><span class="nw">"ให้ผมดูแลการเบิกยาของพี่ ๆ นะครับ</span> <span class="nw">เบิกแล้วอย่าลืมบันทึกทุกครั้ง"</span>
+          <cite>ป๊อปปี้ Duty DMK ตัวแทนทีม Safety</cite></p>
       </div>
-      <div class="load-bar-track"><div class="load-bar-fill" id="load-bar-fill"></div></div>
-    </div>
-    <div class="splash-cta-row">
-      <button class="btn btn-primary btn-pill" id="splash-enter-btn" onclick="dismissSplash()" disabled style="width:100%;">เข้าสู่ระบบเบิกยา 💊</button>
+      <div class="ticket-stub">
+        <button class="enter-btn" id="splash-enter-btn" onclick="dismissSplash()" disabled>
+          <span class="fill" id="load-bar-fill"></span>
+          <span id="load-text">กำลังเตรียมระบบ</span><span class="pct" id="load-pct">0%</span>
+        </button>
+      </div>
     </div>
   </div>
 </div>
@@ -465,14 +526,16 @@ body.print-mode #print-area {
     <li>SRT รถไฟฟ้าสายสีแดง สถานีการเคหะ (อยู่กลางสถานี)</li>
     <li>อาคารศุลกากรดอนเมือง ชั้นที่ 1 ใกล้ห้องนายตรวจ</li>
   </ol>
+  <a href="tel:1669" class="aed-call">📞 โทรฉุกเฉิน 1669</a>
 </div>
 
 <div id="setup-banner-slot"></div>
 <main id="content"></main>
+<div id="sticky-submit"></div>
 <div id="print-area"></div>
 
 <nav class="bottom-nav" id="bottom-nav">
-  <button class="nav-btn" data-view="request"><span class="nav-icon">📋</span>เบิกยา</button>
+  <button class="nav-btn" data-view="request"><span class="nav-icon">📋</span>เบิกยา<span class="nav-badge" id="cart-badge"></span></button>
   <button class="nav-btn" data-view="knowledge"><span class="nav-icon">🫀</span>ความรู้</button>
   <button class="nav-btn" data-view="import"><span class="nav-icon">📥</span>นำเข้า</button>
   <button class="nav-btn" data-view="reports"><span class="nav-icon">🖨️</span>รายงาน</button>
@@ -491,7 +554,11 @@ body.print-mode #print-area {
    ============================================================ */
 const CONFIG = {
   APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwcLAmXZ5BSMPHz7FQ4zkXOxq0VyTPbYFOdW0Q0k043oO5UbGKa3rsyqnluTq8Mb48t/exec",
-  THANK_YOU_MESSAGE: ""
+  THANK_YOU_MESSAGE: "",
+  // รูปป๊อปปี้ตอนเบิกสำเร็จ: วางลิงก์แชร์ Google Drive ได้ (ไฟล์ต้องแชร์แบบ "ทุกคนที่มีลิงก์")
+  // ถ้าโหลดจาก Drive ไม่ได้ จะใช้ไฟล์ SUCCESS_MASCOT_FALLBACK แทน
+  SUCCESS_MASCOT: "https://drive.google.com/file/d/1iIcuXNrpfiPc8dWCrd6r4EViHh9mQhA3/view",
+  SUCCESS_MASCOT_FALLBACK: "img/poppy-thanks.webp"
 };
 
 /* ============================================================
@@ -514,7 +581,9 @@ const state = {
   dashboard: null,
   historyType: 'request',
   lastAction: null,
-  pendingRequest: null
+  pendingRequest: null,
+  medsLoaded: false,
+  knowledgeLoaded: false
 };
 
 /* ============================================================
@@ -656,6 +725,7 @@ function dismissSplash() {
   const splash = document.getElementById('splash-screen');
   splash.classList.add('hide');
   document.getElementById('bottom-nav').style.display = 'flex';
+  document.getElementById('sticky-submit').style.display = '';
   document.body.style.overflow = '';
   
   const aedBanner = document.getElementById('aed-banner');
@@ -672,6 +742,7 @@ function showSplash() {
   void splash.offsetWidth; 
   setTimeout(() => { splash.classList.remove('hide'); }, 10);
   document.getElementById('bottom-nav').style.display = 'none';
+  document.getElementById('sticky-submit').style.display = 'none';
   document.body.style.overflow = 'hidden';
 
   const aedBanner = document.getElementById('aed-banner');
@@ -711,6 +782,8 @@ function navigate(view) {
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === view));
   render();
   window.scrollTo(0, 0);
+  const content = document.getElementById('content');
+  content.classList.remove('view-enter'); void content.offsetWidth; content.classList.add('view-enter');
 }
 
 /* ============================================================
@@ -722,6 +795,7 @@ async function loadMedicines() {
     if (res.ok) state.medicines = res.medicines;
     else showToast(res.error || 'โหลดข้อมูลไม่สำเร็จ', 'error');
   } catch (err) { showToast(err.message, 'error'); }
+  state.medsLoaded = true;
 }
 async function loadStaffData() {
   try {
@@ -734,6 +808,26 @@ async function loadKnowledge() {
     const res = await api('getKnowledge');
     if (res.ok) state.knowledge = res.articles;
   } catch (err) { /* silent */ }
+  state.knowledgeLoaded = true;
+}
+
+function skeletonRows(n = 4) {
+  const widths = [62, 48, 70, 55, 66, 44];
+  let html = '';
+  for (let i = 0; i < n; i++) {
+    html += `<div class="skel-row">
+      <div class="skel skel-thumb"></div>
+      <div style="flex:1; min-width:0;">
+        <div class="skel skel-line" style="width:${widths[i % widths.length]}%"></div>
+        <div class="skel skel-line" style="width:${widths[(i + 3) % widths.length] - 20}%"></div>
+      </div>
+      <div class="skel skel-num"></div>
+    </div>`;
+  }
+  return html;
+}
+function skeletonCard(n = 4) {
+  return `<div class="card"><div class="skel skel-line" style="width:40%; height:16px; margin-bottom:16px;"></div>${skeletonRows(n)}</div>`;
 }
 
 function stockStatus(item) {
@@ -751,10 +845,50 @@ function categoryClass(cat) {
   if (cat === 'เวชภัณฑ์') return 'cat-sup';
   return '';
 }
+/* ---------- รูปภาพจาก Google Drive ----------
+   ลิงก์แชร์ของ Drive (.../file/d/ID/view หรือ open?id=ID) เป็นหน้าเว็บ ไม่ใช่ไฟล์รูป
+   จึงแปลงเป็นลิงก์รูปโดยตรง ถ้าแบบแรกโหลดไม่ได้จะลองอีกแบบ ถ้ายังไม่ได้จะแสดงไอคอนแทน */
+function driveId(url) {
+  const s = String(url || '');
+  if (!/google|googleusercontent/.test(s)) return null;
+  const m = s.match(/\/d\/([a-zA-Z0-9_-]{10,})/) || s.match(/[?&]id=([a-zA-Z0-9_-]{10,})/);
+  return m ? m[1] : null;
+}
+function imgSrc(url) {
+  const id = driveId(url);
+  return id ? `https://drive.google.com/thumbnail?id=${id}&sz=w800` : String(url || '').trim();
+}
+function imgAlt(url) {
+  const id = driveId(url);
+  return id ? `https://lh3.googleusercontent.com/d/${id}=w800` : '';
+}
+function imgTag(url, attrs, fallbackText, localFallback) {
+  const fb = fallbackText === undefined ? '' : `,'${fallbackText}'`;
+  const alts = [imgAlt(url), localFallback].filter(Boolean).join('|');
+  return `<img src="${esc(imgSrc(url))}" data-alt="${esc(alts)}" referrerpolicy="no-referrer" ${attrs} onerror="imgError(this${fb})">`;
+}
+// ลองลิงก์สำรองทีละตัว (คั่นด้วย |) ถ้าหมดแล้วค่อยแสดงไอคอนแทน
+function imgError(img, fallbackText) {
+  const list = (img.dataset.alt || '').split('|').filter(Boolean);
+  if (list.length) { img.src = list.shift(); img.dataset.alt = list.join('|'); return; }
+  img.onerror = null;
+  if (fallbackText !== undefined && img.parentElement) img.parentElement.textContent = fallbackText;
+  else img.style.display = 'none';
+}
+
 function thumbHtml(item, size = '') {
   const cls = 'thumb' + (size ? ' thumb-' + size : '');
-  if (item.image) return `<div class="${cls}"><img src="${esc(item.image)}" alt="${esc(item.name)}" onerror="this.parentElement.innerHTML='${categoryEmoji(item.category)}'"></div>`;
+  if (item.image) return `<div class="${cls}">${imgTag(item.image, `alt="${esc(item.name)}"`, categoryEmoji(item.category))}</div>`;
   return `<div class="${cls}">${categoryEmoji(item.category)}</div>`;
+}
+
+function expiryBadge(item) {
+  const d = parseThaiDate(item.expiry);
+  if (!d) return '';
+  const days = Math.ceil((d.getTime() - Date.now()) / 86400000);
+  if (days < 0) return `<span class="pill pill-danger">หมดอายุแล้ว</span>`;
+  if (days <= 60) return `<span class="pill pill-warn">หมดอายุใน ${days} วัน</span>`;
+  return '';
 }
 
 /* ============================================================
@@ -841,8 +975,10 @@ function renderMedicineBrowseList() {
   const grouped = {};
   state.medicines.forEach(m => { (grouped[m.category] = grouped[m.category] || []).push(m); });
   let html = '';
-  if (state.medicines.length === 0) {
-    html = `<div class="empty"><div class="empty-icon">📭</div>ยังไม่มีข้อมูลยา หรือกำลังโหลด...</div>`;
+  if (state.medicines.length === 0 && !state.medsLoaded) {
+    html = skeletonRows(5);
+  } else if (state.medicines.length === 0) {
+    html = `<div class="empty"><div class="empty-icon">📭</div>ยังไม่มีข้อมูลยา</div>`;
   } else {
     Object.keys(grouped).forEach(cat => {
       html += `
@@ -855,6 +991,7 @@ function renderMedicineBrowseList() {
         const pct = item.reorderPoint > 0 ? Math.min(100, Math.round((item.stock / (item.reorderPoint * 3)) * 100)) : 100;
         
         const d = parseThaiDate(item.expiry);
+        const blocked = isBlocked(item);
         let badgeHtml = `<span class="pill pill-muted">ไม่ระบุวันหมดอายุ</span>`;
         if(d) {
            const days = Math.ceil((d.getTime() - new Date().getTime()) / 86400000);
@@ -864,14 +1001,16 @@ function renderMedicineBrowseList() {
            else badgeHtml = `<span class="pill pill-ok">เหลือ ${days} วัน (${dateStr})</span>`;
         }
 
-        const noteHtml = item.note ? `<div style="font-size:11px; color:var(--amber); margin-top:4px;">📌 ${esc(item.note)}</div>` : '';
+        // item.note เป็น HTML ที่ backend escape แล้ว (เก็บสี/ตัวหนาจากชีต)
+        const noteHtml = item.note ? `<div style="font-size:11px; color:var(--amber); margin-top:4px; white-space:pre-line;">📌 ${item.note}</div>` : '';
+        const lotHtml = item.lot ? `<span class="pill pill-muted">Lot ${esc(item.lot)}</span>` : '';
 
         html += `
-          <div class="med-item ${categoryClass(item.category)}" onclick="addToCart(${item.rowIndex})">
+          <div class="med-item ${categoryClass(item.category)}${blocked ? ' disabled' : ''}" data-row="${item.rowIndex}" ${blocked ? `title="${esc(blocked)}"` : `onclick="addToCart(${item.rowIndex})"`}>
             ${thumbHtml(item)}
             <div class="med-info">
-              <div class="med-name">${esc(item.name)}</div>
-              <div class="med-sub">${esc(item.volume)}${item.volume ? ' ' : ''}${item.unit ? '· หน่วย ' + esc(item.unit) : ''} ${badgeHtml}</div>
+              <div class="med-name">${esc(item.name)}${blocked ? ` <span class="pill pill-danger">เบิกไม่ได้ · ${esc(blocked)}</span>` : ''}</div>
+              <div class="med-sub">${esc(item.volume)}${item.volume ? ' ' : ''}${item.unit ? '· หน่วย ' + esc(item.unit) : ''} ${badgeHtml} ${lotHtml}</div>
               ${noteHtml}
             </div>
             <div class="med-stock">
@@ -903,23 +1042,39 @@ function lookupEmployee() {
   }
 }
 
+// คืนเหตุผลถ้ายานี้เบิกไม่ได้ (หมดสต๊อก / หมดอายุ) ไม่งั้นคืนค่าว่าง
+function isBlocked(item) {
+  if (item.stock <= 0) return 'หมดสต๊อก';
+  const d = parseThaiDate(item.expiry);
+  if (d && d.getTime() < Date.now()) return 'หมดอายุ';
+  return '';
+}
+
 function addToCart(rowIndex) {
   const item = state.medicines.find(m => m.rowIndex === rowIndex);
   if (!item) return;
-  if (item.stock <= 0) return showToast('รายการนี้หมดสต๊อกแล้ว', 'error');
+  const blocked = isBlocked(item);
+  if (blocked) return showToast('รายการนี้' + blocked + 'แล้ว เบิกไม่ได้', 'error');
   const existing = state.cart.find(c => c.rowIndex === rowIndex);
   if (existing) {
     if (existing.qty < item.stock) existing.qty += 1;
     else return showToast('จำนวนคงเหลือไม่พอเพิ่มอีก', 'error');
   } else {
     state.cart.push({ rowIndex, name: item.name, unit: item.unit, image: item.image, category: item.category, stock: item.stock, qty: 1, indication: item.indication, note: item.note });
+    state.animCartRow = rowIndex;
   }
+  if (existing) state.animQtyRow = rowIndex;
   renderCartList();
+  const row = document.querySelector(`#med-list .med-item[data-row="${rowIndex}"]`);
+  if (row) { row.classList.remove('just-added'); void row.offsetWidth; row.classList.add('just-added'); }
   showToast('เพิ่ม "' + item.name + '" ลงตะกร้าแล้ว', 'success');
 }
 function removeFromCart(rowIndex) {
-  state.cart = state.cart.filter(c => c.rowIndex !== rowIndex);
-  renderCartList();
+  const el = document.querySelector(`#cart-list .cart-item[data-row="${rowIndex}"]`);
+  const done = () => { state.cart = state.cart.filter(c => c.rowIndex !== rowIndex); renderCartList(); };
+  if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
+  el.classList.add('leaving');
+  setTimeout(done, 180);
 }
 function updateCartQty(rowIndex, value) {
   const c = state.cart.find(x => x.rowIndex === rowIndex);
@@ -930,23 +1085,67 @@ function updateCartQty(rowIndex, value) {
   c.qty = qty;
   renderCartList();
 }
+function stepCartQty(rowIndex, delta) {
+  const c = state.cart.find(x => x.rowIndex === rowIndex);
+  if (!c) return;
+  const next = c.qty + delta;
+  if (next < 1) return;
+  if (next > c.stock) return showToast('จำนวนคงเหลือมีแค่ ' + c.stock + ' ' + c.unit, 'error');
+  c.qty = next;
+  state.animQtyRow = rowIndex;
+  renderCartList();
+}
+
+function updateCartBadge() {
+  const badge = document.getElementById('cart-badge');
+  if (!badge) return;
+  const n = state.cart.length;
+  const prev = state._badgeCount || 0;
+  state._badgeCount = n;
+  badge.textContent = n > 9 ? '9+' : n;
+  badge.classList.toggle('show', n > 0);
+  if (n > prev && prev > 0) { badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump'); }
+}
+
+function updateStickyBar() {
+  const bar = document.getElementById('sticky-submit');
+  if (!bar) return;
+  const show = state.view === 'request' && state.cart.length > 0;
+  document.body.classList.toggle('has-sticky', show);
+  if (!show) { bar.classList.remove('show'); bar.innerHTML = ''; return; }
+  const names = state.cart.map(c => c.name + ' ×' + c.qty).join(', ');
+  bar.innerHTML = `
+    <div class="sticky-inner">
+      <div class="sticky-info"><b>🧺 ${state.cart.length} รายการในตะกร้า</b><span>${esc(names)}</span></div>
+      <button class="btn btn-primary" onclick="reviewRequest()">ยืนยันเบิก</button>
+    </div>`;
+  bar.classList.add('show');
+}
+
 function renderCartList() {
+  updateCartBadge();
+  updateStickyBar();
   const el = document.getElementById('cart-list');
   if (!el) return;
   if (state.cart.length === 0) {
     el.innerHTML = `<div class="cart-empty">ยังไม่มีรายการในตะกร้า — เลือกจากรายการด้านบน</div>`;
     return;
   }
+  const enterRow = state.animCartRow, qtyRow = state.animQtyRow;
+  state.animCartRow = state.animQtyRow = null;
   el.innerHTML = state.cart.map(c => `
-    <div class="cart-item">
+    <div class="cart-item${c.rowIndex === enterRow ? ' enter' : ''}" data-row="${c.rowIndex}">
       ${thumbHtml(c, 'sm')}
       <div class="med-info">
         <div class="med-name">${esc(c.name)}</div>
         <div class="med-sub">คงเหลือ ${c.stock} ${esc(c.unit)}</div>
       </div>
-      <input type="number" class="cart-qty" min="1" max="${c.stock}" value="${c.qty}" onchange="updateCartQty(${c.rowIndex}, this.value)">
-      <div class="cart-unit">${esc(c.unit)}</div>
-      <button class="cart-remove" onclick="removeFromCart(${c.rowIndex})">✕</button>
+      <div class="qty-stepper">
+        <button type="button" onclick="stepCartQty(${c.rowIndex}, -1)" ${c.qty <= 1 ? 'disabled' : ''} aria-label="ลดจำนวน">−</button>
+        <input type="number" inputmode="numeric" class="${c.rowIndex === qtyRow ? 'tick' : ''}" min="1" max="${c.stock}" value="${c.qty}" onchange="updateCartQty(${c.rowIndex}, this.value)">
+        <button type="button" onclick="stepCartQty(${c.rowIndex}, 1)" ${c.qty >= c.stock ? 'disabled' : ''} aria-label="เพิ่มจำนวน">+</button>
+      </div>
+      <button class="cart-remove" onclick="removeFromCart(${c.rowIndex})" aria-label="ลบออกจากตะกร้า">✕</button>
     </div>`).join('');
 }
 
@@ -968,7 +1167,7 @@ function reviewRequest() {
   state.pendingRequest = { date, employeeId, employeeName, symptom, caretaker, note: userNote };
 
   const itemsHtml = state.cart.map(c => {
-    const medNoteHtml = c.note ? `<div style="margin-top:6px; color:var(--amber); font-weight:600;">📌 หมายเหตุ: ${esc(c.note)}</div>` : '';
+    const medNoteHtml = c.note ? `<div style="margin-top:6px; color:var(--amber); font-weight:600;">📌 หมายเหตุ: ${c.note}</div>` : '';
     return `
     <div style="border-bottom:1px solid var(--border); padding:10px 0;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
@@ -1027,12 +1226,23 @@ async function submitFullRequest() {
 function showThankYouModal() {
   const msg = CONFIG.THANK_YOU_MESSAGE && CONFIG.THANK_YOU_MESSAGE.trim()
     ? esc(CONFIG.THANK_YOU_MESSAGE)
-    : 'บันทึกการเบิกยาเรียบร้อยแล้ว';
+    : 'ขอให้หายไว ๆ นะครับ<br>ถ้าใช้ยาแล้วอาการไม่ดีขึ้น อย่าลืมไปพบแพทย์นะ';
+  const a = state.lastAction || {};
+  const burst = [['💙', '8%', '-14px', 0], ['✨', '22%', '10px', .15], ['💊', '76%', '-10px', .05], ['💙', '88%', '12px', .25], ['✨', '64%', '-6px', .35]]
+    .map(([e, left, dx, delay]) => `<span style="left:${left}; top:120px; --dx:${dx}; animation-delay:${.6 + delay}s;">${e}</span>`).join('');
   setTimeout(() => {
     openModal(`
-      <div class="modal-header"><h3>✅ สำเร็จ</h3><button class="modal-close" onclick="closeModal()">✕</button></div>
-      <p style="font-size:14.5px;line-height:1.7;margin-bottom:18px;">${msg}</p>
-      <div style="display:flex;gap:10px;">
+      <div style="display:flex; justify-content:flex-end;"><button class="modal-close" onclick="closeModal()" aria-label="ปิด">✕</button></div>
+      <div class="success-wrap">
+        <div class="success-burst">${burst}</div>
+        <div class="success-mascot">${imgTag(CONFIG.SUCCESS_MASCOT, 'alt="ป๊อปปี้"', '🩺', CONFIG.SUCCESS_MASCOT_FALLBACK)}</div>
+        <div class="success-check"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26"/><path d="M14 27 l8 8 l16 -17"/></svg></div>
+        <h3 class="success-title">เบิกยาเรียบร้อย!</h3>
+        <p class="success-msg">${msg}</p>
+        ${a.requestId ? `<div class="success-ref">เลขที่ ${esc(a.requestId)}</div>` : ''}
+        <div class="success-sign">— ป๊อปปี้ Duty DMK 💙</div>
+      </div>
+      <div style="display:flex; gap:10px; margin-top:20px;">
         <button class="btn btn-outline btn-block" onclick="closeModal()">ปิด</button>
         <button class="btn btn-primary btn-block" onclick="printSlip()">🖨️ พิมพ์ใบเบิก</button>
       </div>
@@ -1088,12 +1298,13 @@ function renderKnowledgeList() {
   if (state.knowledgeFilter !== 'all') list = list.filter(a => a.category === state.knowledgeFilter);
   if (q) list = list.filter(a => (a.title + ' ' + a.summary).toLowerCase().includes(q));
 
+  if (state.knowledge.length === 0 && !state.knowledgeLoaded) { el.innerHTML = skeletonRows(3); return; }
   if (state.knowledge.length === 0) { el.innerHTML = `<div class="empty"><div class="empty-icon">📚</div>ยังไม่มีบทความความรู้ — แอดมินสามารถเพิ่มได้ที่เมนู "จัดการความรู้"</div>`; return; }
   if (list.length === 0) { el.innerHTML = `<div class="empty">ไม่พบบทความที่ค้นหา</div>`; return; }
 
   el.innerHTML = list.map(a => `
     <div class="know-card" onclick="openKnowledgeDetail(${a.rowIndex})">
-      <div class="know-icon">${a.image ? `<img src="${esc(a.image)}" onerror="this.parentElement.textContent='${knowledgeIcon(a.category)}'">` : knowledgeIcon(a.category)}</div>
+      <div class="know-icon">${a.image ? imgTag(a.image, '', knowledgeIcon(a.category)) : knowledgeIcon(a.category)}</div>
       <div class="know-body">
         <div class="know-title">${esc(a.title)}</div>
         <div class="know-summary">${esc(a.summary)}</div>
@@ -1161,7 +1372,7 @@ function openKnowledgeDetail(rowIndex) {
       <span style="font-size: 18px;">⚠️</span> หากทำการปฐมพยาบาลแล้ว อาการไม่ดีขึ้น โปรดพาผู้ป่วยส่งโรงพยาบาล หรือโทร 1669
     </div>
 
-    ${a.image ? `<img src="${esc(a.image)}" style="max-width:100%; height:auto; display:block; margin:0 auto 14px; border-radius:12px;" onerror="this.style.display='none'">` : ''}
+    ${a.image ? imgTag(a.image, 'style="max-width:100%; height:auto; display:block; margin:0 auto 14px; border-radius:12px;"') : ''}
     
     ${a.category ? `<span class="pill pill-purple" style="margin-bottom:12px;">${esc(a.category)}</span>` : ''}
     <div class="know-content">${esc(a.content || a.summary)}</div>
@@ -1196,7 +1407,7 @@ function renderImportView() {
     <div class="cart-item">
       <div class="med-info">
         <div class="med-name">${esc(c.name)}</div>
-        <div class="med-sub">นำเข้า: ${c.qty} ${esc(c.unit)} | Lot: ${esc(c.lot || '-')}</div>
+        <div class="med-sub">นำเข้า: ${c.qty} ${esc(c.unit)} | Lot: ${esc(c.lot || '-')} | หมดอายุ: ${c.expiry ? formatDisplayDate(c.expiry) : '-'}</div>
       </div>
       <button class="cart-remove" onclick="removeImportItem(${i})">✕</button>
     </div>
@@ -1212,9 +1423,10 @@ function renderImportView() {
         <select id="im-item" onchange="onImportItemChange()">${options}</select>
       </div>
       <div id="im-preview"></div>
+      <div class="form-group"><label>จำนวนที่นำเข้า</label><input type="number" id="im-qty" min="1" value="1"></div>
       <div class="form-row">
-        <div class="form-group"><label>จำนวนที่นำเข้า</label><input type="number" id="im-qty" min="1" value="1"></div>
-        <div class="form-group"><label>Lot / วันหมดอายุใหม่</label><input type="text" id="im-lot" placeholder="เช่น 01/05/2028"></div>
+        <div class="form-group"><label>เลข Lot (ไม่บังคับ)</label><input type="text" id="im-lot" placeholder="เช่น A2301"></div>
+        <div class="form-group"><label>วันหมดอายุใหม่ (ไม่บังคับ)</label><input type="text" id="im-expiry" placeholder="วว/ดด/ปปปป เช่น 01/05/2028"></div>
       </div>
       <button class="btn btn-outline btn-block" onclick="addImportItem()">+ เพิ่มลงรายการรอนำเข้า</button>
     </div>
@@ -1249,14 +1461,12 @@ function addImportItem() {
   if (!item) return showToast('กรุณาเลือกรายการยา', 'error');
   const qty = Number(document.getElementById('im-qty').value);
   const lot = document.getElementById('im-lot').value.trim();
+  const expiry = document.getElementById('im-expiry').value.trim();
   if (!qty || qty <= 0) return showToast('กรอกจำนวนให้ถูกต้อง', 'error');
+  if (expiry && !parseThaiDate(expiry)) return showToast('วันหมดอายุต้องเป็นรูปแบบ วว/ดด/ปปปป', 'error');
 
   state.importCart = state.importCart || [];
-  state.importCart.push({ name: item.name, qty, unit: item.unit, lot });
-  document.getElementById('im-item').value = '';
-  document.getElementById('im-qty').value = 1;
-  document.getElementById('im-lot').value = '';
-  document.getElementById('im-preview').innerHTML = '';
+  state.importCart.push({ id: item.id, name: item.name, qty, unit: item.unit, lot, expiry });
   renderImportView();
 }
 
@@ -1283,29 +1493,20 @@ async function submitImport() {
 
   const btn = document.getElementById('im-submit');
   btn.disabled = true; btn.textContent = 'กำลังบันทึก...';
-  
-  try {
-    let allOk = true;
-    let lastResponse = null;
 
-    for (const c of state.importCart) {
-      const res = await api('submitImport', { itemName: c.name, qty: c.qty, importer: importer, lot: c.lot, note: note, password: state.importPasscode });
-      if (!res.ok) allOk = false;
-      else lastResponse = res;
-    }
-    
-    if (allOk) {
-      showToast('บันทึกการนำเข้าเรียบร้อย ✓', 'success');
-      if(lastResponse) {
-          const lastItem = state.importCart[state.importCart.length-1];
-          state.lastAction = { type: 'import', item: lastItem.name, qty: lastItem.qty, unit: lastItem.unit, importer, lot: lastItem.lot, note, remaining: lastResponse.remaining, timestamp: lastResponse.timestamp };
-      }
+  try {
+    // ส่งทั้งตะกร้าในครั้งเดียว — ถ้ามีรายการไหนผิด ระบบจะไม่บันทึกเลยสักรายการ กดลองใหม่ได้โดยสต๊อกไม่ซ้ำ
+    const items = state.importCart.map(c => ({ id: c.id, itemName: c.name, qty: c.qty, lot: c.lot, expiry: c.expiry }));
+    const res = await api('submitImportBatch', { items, importer, note, password: state.importPasscode });
+    if (res.ok) {
+      state.lastAction = { type: 'import', items: res.items || [], importer, note, timestamp: res.timestamp };
       state.importCart = [];
+      showToast('บันทึกการนำเข้า ' + items.length + ' รายการเรียบร้อย ✓', 'success');
       await loadMedicines();
       render();
-    } else {
-      showToast('เกิดข้อผิดพลาดในการบันทึกบางรายการ', 'error');
+      return;
     }
+    showToast(res.error || 'บันทึกไม่สำเร็จ', 'error');
   } catch (err) { showToast(err.message, 'error'); }
   btn.disabled = false; btn.textContent = 'บันทึกการนำเข้าทั้งหมด';
 }
@@ -1384,20 +1585,26 @@ async function printHistory(type) {
   } catch (err) { showToast(err.message, 'error'); }
 }
 
+function historyCell(k, v) {
+  if (k === 'วันที่เวลา' || k === 'วันที่เบิก') return formatDate(v);
+  if (k === 'วันหมดอายุใหม่') return v ? formatDisplayDate(v) : '';
+  return v ?? '';
+}
+
 function buildHistoryPrintArea(type, records, from, to) {
   const isReq = type === 'request';
   const title = isReq ? 'รายงานประวัติการเบิกจ่ายยาและเวชภัณฑ์' : 'รายงานประวัติการนำเข้ายาและเวชภัณฑ์';
   const headers = isReq
     ? ['วันที่เบิก','รหัสพนักงาน','ชื่อ-สกุล','ชื่อยา','จำนวน','หน่วย','ผู้ดูแล']
-    : ['วันที่เวลา','ชื่อยา','จำนวน','หน่วย','ผู้นำเข้า','Lot'];
+    : ['วันที่เวลา','ชื่อยา','จำนวน','หน่วย','ผู้นำเข้า','Lot','วันหมดอายุ'];
     
   const keys = isReq
     ? ['วันที่เบิก','รหัสพนักงาน','ชื่อ-สกุล','ชื่อยา','จำนวนที่เบิก','หน่วย','ผู้ดูแล']
-    : ['วันที่เวลา','ชื่อยา','จำนวนนำเข้า','หน่วย','ผู้นำเข้า','Lot / วันหมดอายุใหม่'];
+    : ['วันที่เวลา','ชื่อยา','จำนวนนำเข้า','หน่วย','ผู้นำเข้า','Lot','วันหมดอายุใหม่'];
 
   let rows = records.map(r => `<tr>${keys.map((k, index) => {
     const noWrap = (index === 0 || index === 1 || index === 4 || index === 5) ? 'white-space:nowrap;' : '';
-    return `<td style="padding:6px 4px; border-bottom:1px dotted #ccc; font-size:14pt; text-align:left; vertical-align:top; ${noWrap}">${esc((k === 'วันที่เวลา' || k === 'วันที่เบิก') ? formatDate(r[k]) : r[k])}</td>`;
+    return `<td style="padding:6px 4px; border-bottom:1px dotted #ccc; font-size:14pt; text-align:left; vertical-align:top; ${noWrap}">${esc(historyCell(k, r[k]))}</td>`;
   }).join('')}</tr>`).join('');
   
   document.getElementById('print-area').innerHTML = `
@@ -1565,23 +1772,36 @@ function printSlip() {
       </div>
       ${a.note ? `<div style="margin-bottom:16px; font-size:14pt;"><div style="color:#444;">หมายเหตุ</div><div>${esc(a.note)}</div></div>` : ''}`;
   } else {
+    const list = a.items || [];
+    const itemRows = list.map(it => `<tr>
+        <td style="padding:6px 4px; border-bottom:1px dashed #ddd; font-size:14pt; vertical-align:top;">${esc(it.name)}</td>
+        <td style="padding:6px 4px; border-bottom:1px dashed #ddd; font-size:14pt; vertical-align:top; text-align:right; white-space:nowrap;">${it.qty} ${esc(it.unit)}</td>
+        <td style="padding:6px 4px; border-bottom:1px dashed #ddd; font-size:14pt; vertical-align:top;">${esc(it.lot || '-')}</td>
+        <td style="padding:6px 4px; border-bottom:1px dashed #ddd; font-size:14pt; vertical-align:top; white-space:nowrap;">${it.expiry ? formatDisplayDate(it.expiry) : '-'}</td>
+        <td style="padding:6px 4px; border-bottom:1px dashed #ddd; font-size:14pt; vertical-align:top; text-align:right; white-space:nowrap;">${it.remaining} ${esc(it.unit)}</td>
+      </tr>`).join('');
     bodyHtml = `
-      <div style="display:flex; justify-content:space-between; margin-bottom:16px; font-size:14pt;">
-        <div><div style="color:#444;">วันที่นำเข้า</div><div>${formatDate(a.timestamp)}</div></div>
-      </div>
       <div style="margin-bottom:16px; font-size:14pt;">
-        <div style="color:#444;">รายการยา/เวชภัณฑ์</div>
-        <div style="font-size:14pt; font-weight:bold;">${esc(a.item)}</div>
+        <div style="color:#444;">วันที่นำเข้า</div><div>${formatDate(a.timestamp)}</div>
       </div>
-      <div style="display:flex; justify-content:space-between; margin-bottom:16px; font-size:14pt;">
-        <div><div style="color:#444;">จำนวนที่นำเข้า</div><div style="font-size:14pt;">${a.qty} ${esc(a.unit)}</div></div>
-        <div style="text-align:right;"><div style="color:#444;">คงเหลือล่าสุด</div><div style="font-size:14pt;">${a.remaining} ${esc(a.unit)}</div></div>
+      <div style="margin-bottom:16px;">
+        <div style="color:#444; font-size:14pt; margin-bottom:6px;">รายการที่นำเข้า (${list.length} รายการ)</div>
+        <table style="width:100%; border-collapse:collapse;">
+          <thead><tr>
+            <th style="padding:6px 4px; border-bottom:2px solid #000; font-size:14pt; font-weight:bold; text-align:left;">ชื่อยา/เวชภัณฑ์</th>
+            <th style="padding:6px 4px; border-bottom:2px solid #000; font-size:14pt; font-weight:bold; text-align:left; text-align:right;">จำนวน</th>
+            <th style="padding:6px 4px; border-bottom:2px solid #000; font-size:14pt; font-weight:bold; text-align:left;">Lot</th>
+            <th style="padding:6px 4px; border-bottom:2px solid #000; font-size:14pt; font-weight:bold; text-align:left;">วันหมดอายุ</th>
+            <th style="padding:6px 4px; border-bottom:2px solid #000; font-size:14pt; font-weight:bold; text-align:left; text-align:right;">คงเหลือล่าสุด</th>
+          </tr></thead>
+          <tbody>${itemRows}</tbody>
+        </table>
       </div>
       <div style="margin-bottom:16px; font-size:14pt;">
         <div style="color:#444;">ผู้นำเข้าบันทึก</div>
         <div>${esc(a.importer)}</div>
       </div>
-      ${a.lot ? `<div style="margin-bottom:16px; font-size:14pt;"><div style="color:#444;">Lot / วันหมดอายุ</div><div>${formatDisplayDate(a.lot)}</div></div>` : ''}`;
+      ${a.note ? `<div style="margin-bottom:16px; font-size:14pt;"><div style="color:#444;">หมายเหตุ</div><div>${esc(a.note)}</div></div>` : ''}`;
   }
 
   document.getElementById('print-area').innerHTML = `
@@ -1696,7 +1916,7 @@ function adminLogout() { state.isAdmin = false; state.adminPassword = ''; render
 
 async function renderDashboard() {
   const sub = document.getElementById('admin-sub');
-  sub.innerHTML = `<div class="card"><div class="empty">กำลังโหลดแดชบอร์ด...</div></div>`;
+  sub.innerHTML = `<div class="stat-grid">${'<div class="skel skel-stat"></div>'.repeat(4)}</div>${skeletonCard(3)}`;
   try {
     const res = await api('getDashboard');
     if (!res.ok) return showToast(res.error, 'error');
@@ -1734,7 +1954,7 @@ async function renderDashboard() {
 
 async function renderManageMedicines() {
   const sub = document.getElementById('admin-sub');
-  sub.innerHTML = `<div class="card"><div class="empty">กำลังโหลด...</div></div>`;
+  sub.innerHTML = skeletonCard(5);
   await loadMedicines();
   const rows = state.medicines.map(m => `
     <tr>
@@ -1769,10 +1989,13 @@ function medicineFormFields(m = {}) {
       <div class="form-group"><label>คงเหลือ</label><input type="number" id="mf-stock" value="${m.stock ?? 0}"></div>
       <div class="form-group"><label>จุดสั่งซื้อขั้นต่ำ</label><input type="number" id="mf-reorder" value="${m.reorderPoint ?? 0}"></div>
     </div>
-    <div class="form-group"><label>วันหมดอายุ (วว/ดด/ปปปป)</label><input type="text" id="mf-expiry" placeholder="01/05/2028" value="${esc(m.expiry||'')}"></div>
+    <div class="form-row">
+      <div class="form-group"><label>วันหมดอายุ (วว/ดด/ปปปป)</label><input type="text" id="mf-expiry" placeholder="01/05/2028" value="${esc(m.expiry||'')}"></div>
+      <div class="form-group"><label>เลข Lot</label><input type="text" id="mf-lot" placeholder="เช่น A2301" value="${esc(m.lot||'')}"></div>
+    </div>
     <div class="form-group"><label>รูปภาพ (URL)</label><input type="text" id="mf-image" placeholder="https://..." value="${esc(m.image||'')}"></div>
-    <div class="form-group"><label>ข้อบ่งใช้ / วิธีใช้ (แสดงเป็นป็อปอัปตอนเบิก)</label><textarea id="mf-indication" rows="2">${m.indication||''}</textarea></div>
-    <div class="form-group"><label>หมายเหตุ</label><input type="text" id="mf-note" value="${m.note||''}"></div>
+    <div class="form-group"><label>ข้อบ่งใช้ / วิธีใช้ (แสดงเป็นป็อปอัปตอนเบิก)</label><textarea id="mf-indication" rows="3">${esc(m.indicationText ?? '')}</textarea><div class="hint" style="color:var(--muted);">ถ้าไม่แก้ช่องนี้ สีและตัวหนาที่ตั้งไว้ในชีตจะยังอยู่เหมือนเดิม</div></div>
+    <div class="form-group"><label>หมายเหตุ</label><input type="text" id="mf-note" value="${esc(m.noteText ?? '')}"></div>
   `;
 }
 function openAddMedicine() {
@@ -1793,7 +2016,10 @@ function openEditMedicine(rowIndex) {
 }
 async function saveEditMedicine(rowIndex) {
   const payload = readMedicineForm();
+  const orig = state.medicines.find(x => x.rowIndex === rowIndex);
   payload.rowIndex = rowIndex;
+  payload.id = orig ? orig.id : '';
+  payload.originalName = orig ? orig.name : '';
   payload.password = state.adminPassword;
   try {
     const res = await api('updateMedicine', payload);
@@ -1812,7 +2038,8 @@ function readMedicineForm() {
     expiry: document.getElementById('mf-expiry').value.trim(),
     image: document.getElementById('mf-image').value.trim(),
     indication: document.getElementById('mf-indication').value.trim(),
-    note: document.getElementById('mf-note').value.trim()
+    note: document.getElementById('mf-note').value.trim(),
+    lot: document.getElementById('mf-lot').value.trim()
   };
 }
 function confirmDeleteMedicine(rowIndex, name) {
@@ -1826,7 +2053,8 @@ function confirmDeleteMedicine(rowIndex, name) {
 }
 async function deleteMedicine(rowIndex) {
   try {
-    const res = await api('deleteMedicine', { rowIndex, password: state.adminPassword });
+    const orig = state.medicines.find(x => x.rowIndex === rowIndex);
+    const res = await api('deleteMedicine', { rowIndex, id: orig ? orig.id : '', originalName: orig ? orig.name : '', password: state.adminPassword });
     if (res.ok) { showToast('ลบรายการเรียบร้อย', 'success'); closeModal(); renderManageMedicines(); }
     else showToast(res.error, 'error');
   } catch (err) { showToast(err.message, 'error'); }
@@ -1835,7 +2063,7 @@ async function deleteMedicine(rowIndex) {
 /* ---------- ADMIN: จัดการความรู้ ---------- */
 async function renderManageKnowledge() {
   const sub = document.getElementById('admin-sub');
-  sub.innerHTML = `<div class="card"><div class="empty">กำลังโหลด...</div></div>`;
+  sub.innerHTML = skeletonCard(5);
   await loadKnowledge();
   const rows = state.knowledge.map(a => `
     <tr>
@@ -1884,7 +2112,9 @@ function openEditKnowledge(rowIndex) {
 }
 async function saveEditKnowledge(rowIndex) {
   const payload = readKnowledgeForm();
+  const orig = state.knowledge.find(x => x.rowIndex === rowIndex);
   payload.rowIndex = rowIndex;
+  payload.originalTitle = orig ? orig.title : '';
   payload.password = state.adminPassword;
   try {
     const res = await api('updateKnowledge', payload);
@@ -1915,7 +2145,8 @@ function confirmDeleteKnowledge(rowIndex, title) {
 }
 async function deleteKnowledgeItem(rowIndex) {
   try {
-    const res = await api('deleteKnowledge', { rowIndex, password: state.adminPassword });
+    const orig = state.knowledge.find(x => x.rowIndex === rowIndex);
+    const res = await api('deleteKnowledge', { rowIndex, originalTitle: orig ? orig.title : '', password: state.adminPassword });
     if (res.ok) { showToast('ลบบทความเรียบร้อย', 'success'); closeModal(); renderManageKnowledge(); }
     else showToast(res.error, 'error');
   } catch (err) { showToast(err.message, 'error'); }
@@ -1924,15 +2155,15 @@ async function deleteKnowledgeItem(rowIndex) {
 async function renderAdminHistory(type = 'request') {
   state.historyType = type;
   const sub = document.getElementById('admin-sub');
-  sub.innerHTML = `<div class="card"><div class="empty">กำลังโหลด...</div></div>`;
+  sub.innerHTML = skeletonCard(5);
   try {
     const res = await api('getHistory', { type });
     if (!res.ok) return showToast(res.error, 'error');
     const records = res.records.slice().reverse();
     const isReq = type === 'request';
-    const headers = isReq ? ['วันที่เบิก','รหัสพนักงาน','ชื่อ-สกุล','ชื่อยา','จำนวน','หน่วย','ผู้ดูแล'] : ['วันที่เวลา','ชื่อยา','จำนวน','หน่วย','ผู้นำเข้า','Lot'];
-    const keys = isReq ? ['วันที่เบิก','รหัสพนักงาน','ชื่อ-สกุล','ชื่อยา','จำนวนที่เบิก','หน่วย','ผู้ดูแล'] : ['วันที่เวลา','ชื่อยา','จำนวนนำเข้า','หน่วย','ผู้นำเข้า','Lot / วันหมดอายุใหม่'];
-    const rows = records.map(r => `<tr>${keys.map(k => `<td>${esc((k==='วันที่เวลา'||k==='วันที่เบิก') ? formatDate(r[k]) : r[k])}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="7" style="text-align:center;padding:16px;">ไม่มีข้อมูล</td></tr>`;
+    const headers = isReq ? ['วันที่เบิก','รหัสพนักงาน','ชื่อ-สกุล','ชื่อยา','จำนวน','หน่วย','ผู้ดูแล'] : ['วันที่เวลา','ชื่อยา','จำนวน','หน่วย','ผู้นำเข้า','Lot','วันหมดอายุ'];
+    const keys = isReq ? ['วันที่เบิก','รหัสพนักงาน','ชื่อ-สกุล','ชื่อยา','จำนวนที่เบิก','หน่วย','ผู้ดูแล'] : ['วันที่เวลา','ชื่อยา','จำนวนนำเข้า','หน่วย','ผู้นำเข้า','Lot','วันหมดอายุใหม่'];
+    const rows = records.map(r => `<tr>${keys.map(k => `<td>${esc(historyCell(k, r[k]))}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${headers.length}" style="text-align:center;padding:16px;">ไม่มีข้อมูล</td></tr>`;
     sub.innerHTML = `
       <div class="card">
         <div class="section-title"><h2>🧾 ประวัติทั้งหมด</h2></div>
@@ -1987,22 +2218,25 @@ function render() {
   else if (state.view === 'import') renderImportView();
   else if (state.view === 'reports') renderReportsView();
   else if (state.view === 'admin') renderAdminView();
+  updateCartBadge();
+  updateStickyBar();
 }
 
 /* ============================================================
    INIT
    ============================================================ */
 function setSplashProgress(pct, label) {
-  const fill = document.getElementById('load-bar-fill');
+  const btn = document.getElementById('splash-enter-btn');
   const txt = document.getElementById('load-text');
   const pctEl = document.getElementById('load-pct');
-  if (fill) fill.style.width = pct + '%';
+  if (btn) btn.style.setProperty('--p', Math.max(4, pct) + '%');
   if (txt && label) txt.textContent = label;
   if (pctEl) pctEl.textContent = pct + '%';
-  if (pct >= 100) {
-    const btn = document.getElementById('splash-enter-btn');
-    if (btn) btn.disabled = false;
-    if (txt) txt.textContent = 'พร้อมใช้งานแล้ว!';
+  if (pct >= 100 && btn) {
+    btn.disabled = false;
+    btn.classList.add('ready');
+    if (txt) txt.textContent = 'เข้าสู่ระบบเบิกยา';
+    if (pctEl) pctEl.textContent = '';
   }
 }
 
@@ -2017,13 +2251,13 @@ async function init() {
     return;
   }
 
-  setSplashProgress(10, 'กำลังเชื่อมต่อระบบ...');
+  setSplashProgress(10, 'กำลังเชื่อมต่อระบบ');
   await loadMedicines();
-  setSplashProgress(50, 'กำลังโหลดรายการยา...');
+  setSplashProgress(50, 'กำลังโหลดรายการยา');
   await loadStaffData();
-  setSplashProgress(78, 'กำลังโหลดข้อมูลพนักงาน...');
+  setSplashProgress(78, 'กำลังโหลดรายชื่อพนักงาน');
   await loadKnowledge();
-  setSplashProgress(96, 'กำลังโหลดคลังความรู้...');
+  setSplashProgress(96, 'กำลังโหลดคลังความรู้');
   render();
   setSplashProgress(100);
 }
