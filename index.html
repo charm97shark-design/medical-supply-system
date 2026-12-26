@@ -21,23 +21,24 @@
   --amber:#E8A33D; --amber-bg:#FDF3E3; --red:#D64545; --red-bg:#FBE9E9;
   --purple:#7C5CBF; --purple-bg:#F1ECFA;
   --text:#12283F; --muted:#6B7C93; --border:#DCE6F0;
+  --hivis:#D8F23C; --hivis-hover:#CBE62E; --ink:#082944;
   --radius:16px; --shadow:0 4px 18px rgba(11,61,98,0.08); --shadow-lg:0 14px 36px rgba(11,61,98,0.16);
 }
 *{box-sizing:border-box; margin:0; padding:0;}
-body{font-family:'TH Sarabun New','Sarabun',sans-serif; background:var(--bg); color:var(--text); padding-bottom:80px; -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent;}
+body{font-family:'TH Sarabun New','Sarabun',sans-serif; background:var(--bg); color:var(--text); padding-bottom:calc(104px + env(safe-area-inset-bottom)); -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent;}
 h1,h2,h3,h4{font-family:'Kanit','TH Sarabun New','Sarabun',sans-serif; font-weight:600; color:var(--navy);}
 .mono{font-family:'JetBrains Mono',monospace;}
 button{font-family:inherit; cursor:pointer;}
 input,select,textarea{font-family:inherit; font-size:15px;}
 
 /* ---------- HEADER ---------- */
-.topbar{background:linear-gradient(135deg,var(--navy) 0%, var(--navy-dark) 100%); color:#fff; padding:18px 20px 24px; position:relative; overflow:hidden;}
-.topbar::after{content:''; position:absolute; right:-40px; top:-50px; width:180px; height:180px; background:radial-gradient(circle, rgba(62,146,204,0.35) 0%, transparent 70%);}
-.topbar::before{content:''; position:absolute; left:-30px; bottom:-60px; width:140px; height:140px; background:radial-gradient(circle, rgba(124,92,191,0.25) 0%, transparent 70%);}
+.topbar{background:var(--ink); color:#fff; padding:16px 20px 18px; position:relative;}
+.topbar::after{content:none;}
+.topbar::before{content:none;}
 .topbar-inner{position:relative; z-index:1; display:flex; align-items:center; gap:12px;}
 .logo-badge{width:46px; height:46px; border-radius:14px; background:rgba(255,255,255,0.15); display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:23px; box-shadow:inset 0 0 0 1px rgba(255,255,255,0.12);}
 .topbar h1{color:#fff; font-size:18px; line-height:1.3; letter-spacing:.01em;}
-.topbar p{color:#B9D3E8; font-size:12.5px; margin-top:2px;}
+.topbar p{color:#9EB8CE; font-size:12.5px; margin-top:2px;}
 .btn-home{background:rgba(255,255,255,0.2); border:none; border-radius:50%; width:40px; height:40px; color:#fff; font-size:18px; display:flex; align-items:center; justify-content:center; flex-shrink:0; cursor:pointer; transition:background .2s;}
 .btn-home:hover{background:rgba(255,255,255,0.3);}
 
@@ -105,20 +106,24 @@ details.category-details { margin-bottom: 12px; }
 .pill-muted{background:var(--bg); color:var(--muted);}
 .pill-purple{background:var(--purple-bg); color:var(--purple);}
 
-/* ---------- BOTTOM NAV ---------- */
-.bottom-nav{position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--border); display:flex; z-index:50; box-shadow:0 -6px 20px rgba(11,61,98,0.07);}
-.nav-btn{flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; padding:9px 2px 8px; background:none; border:none; color:var(--muted); font-size:10.3px; font-weight:500;}
-.nav-btn .nav-icon{font-size:19px; line-height:1; display:flex; align-items:center; justify-content:center;}
-.nav-btn.active{color:var(--sky);}
-.nav-btn.active .nav-icon{color:var(--sky); transform:translateY(-1px);}
+/* ---------- BOTTOM NAV: แถบลอย + แคปซูลเลื่อนตามเมนูที่เลือก ---------- */
+.bottom-nav{position:fixed; left:12px; right:12px; bottom:calc(10px + env(safe-area-inset-bottom)); height:66px; padding:6px; display:flex; z-index:50; border-radius:22px; background:rgba(8,41,68,.97); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); box-shadow:0 16px 34px rgba(6,26,44,.32), inset 0 0 0 1px rgba(255,255,255,.07); --i:0;}
+.nav-indicator{position:absolute; top:6px; bottom:6px; left:6px; width:calc((100% - 12px) / 5); border-radius:16px; background:#D8F23C; box-shadow:0 6px 18px rgba(216,242,60,.28); transform:translateX(calc(var(--i) * 100%)); transition:transform .42s cubic-bezier(.3,1.3,.5,1);}
+.nav-btn{position:relative; z-index:1; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:0 2px; background:none; border:none; border-radius:16px; color:#9EB8CE; font-size:11.5px; font-weight:600; letter-spacing:.01em; transition:color .25s ease;}
+.nav-btn svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; transition:transform .35s cubic-bezier(.3,1.4,.5,1);}
+.nav-btn.active{color:#0B3D62;}
+.nav-btn.active svg{transform:translateY(-1px) scale(1.08);}
+.nav-btn:active svg{transform:scale(.86);}
+.nav-btn:focus-visible{outline:2px solid #fff; outline-offset:-3px;}
 
 /* ---------- BUTTONS ---------- */
 .btn{padding:12px 18px; border-radius:12px; border:none; font-weight:600; font-size:14.5px; display:inline-flex; align-items:center; justify-content:center; gap:6px; transition:transform .1s, background .15s;}
 .btn:active{transform:scale(0.98);}
-.btn-primary{background:var(--sky); color:#fff; box-shadow:0 6px 16px rgba(62,146,204,0.3);}
-.btn-primary:hover{background:#3480b2;}
-.btn-primary:disabled{background:#A9C7DC; box-shadow:none; cursor:not-allowed;}
+.btn-primary{background:var(--hivis); color:var(--navy); box-shadow:0 6px 16px rgba(160,190,20,0.28);}
+.btn-primary:hover{background:var(--hivis-hover);}
+.btn-primary:disabled{background:#E4EBF1; color:#8A9BB0; box-shadow:none; cursor:not-allowed;}
 .btn-navy{background:var(--navy); color:#fff;}
+.btn:focus-visible{outline:3px solid var(--sky); outline-offset:2px;}
 .btn-outline{background:#fff; border:1.5px solid var(--border); color:var(--text);}
 .btn-danger{background:var(--red-bg); color:var(--red);}
 .btn-block{width:100%;}
@@ -185,18 +190,18 @@ details.category-details { margin-bottom: 12px; }
 
 /* ---------- NAV BADGE ---------- */
 .nav-btn{position:relative;}
-.nav-badge{position:absolute; top:3px; left:calc(50% + 5px); min-width:18px; height:18px; padding:0 5px; border-radius:9px; background:var(--red); color:#fff; font-size:11px; font-weight:700; font-family:'JetBrains Mono',monospace; display:none; align-items:center; justify-content:center; box-shadow:0 0 0 2px #fff;}
+.nav-badge{position:absolute; top:5px; left:calc(50% + 6px); min-width:18px; height:18px; padding:0 5px; border-radius:9px; background:var(--red); color:#fff; font-size:11px; font-weight:700; font-family:'JetBrains Mono',monospace; display:none; align-items:center; justify-content:center; box-shadow:0 0 0 2px #082944;}
 .nav-badge.show{display:flex; animation:popIn .3s ease;}
 
 /* ---------- STICKY SUBMIT BAR ---------- */
-#sticky-submit{position:fixed; left:0; right:0; bottom:58px; z-index:49; padding:0 12px 10px; display:none; pointer-events:none;}
+#sticky-submit{position:fixed; left:0; right:0; bottom:calc(84px + env(safe-area-inset-bottom)); z-index:49; padding:0 12px 10px; display:none; pointer-events:none;}
 #sticky-submit.show{display:block; animation:fadeSlideUp .25s ease;}
 .sticky-inner{pointer-events:auto; max-width:896px; margin:0 auto; background:var(--navy); color:#fff; border-radius:16px; padding:10px 10px 10px 16px; display:flex; align-items:center; gap:12px; box-shadow:var(--shadow-lg);}
 .sticky-info{flex:1; min-width:0; font-size:13.5px; line-height:1.35;}
 .sticky-info b{font-family:'Kanit',sans-serif; font-weight:600; font-size:15px;}
 .sticky-info span{display:block; color:#B9D3E8; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 .sticky-inner .btn{flex-shrink:0; padding:11px 18px;}
-body.has-sticky{padding-bottom:150px;}
+body.has-sticky{padding-bottom:calc(178px + env(safe-area-inset-bottom));}
 
 /* ---------- AED CALL BUTTON ---------- */
 .aed-call{display:inline-flex; align-items:center; gap:6px; margin-top:10px; background:#fff; color:var(--red); font-family:'Kanit',sans-serif; font-weight:600; font-size:14px; padding:8px 16px; border-radius:999px; text-decoration:none; box-shadow:0 3px 10px rgba(0,0,0,0.15);}
@@ -233,6 +238,110 @@ body.has-sticky{padding-bottom:150px;}
   .success-burst{display:none;}
 }
 
+/* ---------- REVIEW POPUP (ตรวจสอบก่อนยืนยันเบิก) ---------- */
+.rv-who{display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:16px; background:var(--bg); margin-bottom:12px;}
+.rv-avatar{width:42px; height:42px; border-radius:50%; background:var(--ink); display:grid; place-items:center; flex-shrink:0;}
+.rv-avatar svg{width:22px; height:22px; fill:none; stroke:#D8F23C; stroke-width:1.8; stroke-linecap:round;}
+.rv-who b{display:block; font-size:15.5px; color:var(--navy);}
+.rv-who small{display:block; font-size:12.5px; color:var(--muted); margin-top:1px; line-height:1.45;}
+.rv-alert{display:flex; gap:10px; align-items:flex-start; padding:12px 14px; border-radius:15px; background:#FFF6E6; border:1px solid #F4DDB0; color:#8A5A0F; font-size:14px; line-height:1.6; margin-bottom:16px;}
+.rv-alert svg{width:20px; height:20px; flex-shrink:0; margin-top:2px; fill:none; stroke:#C27412; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
+.rv-heading{display:flex; align-items:baseline; justify-content:space-between; margin:0 2px 10px;}
+.rv-heading h4{font-size:15px; color:var(--navy);}
+.rv-heading span{font-size:13px; color:var(--muted);}
+.rv-item{border:1px solid var(--border); border-radius:18px; padding:14px; margin-bottom:12px; background:#fff; animation:kbIn .32s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--d, 0) * 60ms);}
+.rv-item-head{display:flex; align-items:center; gap:12px;}
+.rv-item-head .thumb{width:46px; height:46px; border-radius:13px; font-size:20px;}
+.rv-name{flex:1; min-width:0; font-size:16px; font-weight:700; color:var(--navy); line-height:1.35;}
+.rv-qty{flex-shrink:0; background:var(--ink); color:#fff; font-family:'Kanit',sans-serif; font-weight:600; font-size:14px; padding:5px 12px; border-radius:999px;}
+.rv-label{margin:12px 0 4px; font-size:12.5px; font-weight:700; color:var(--sky); letter-spacing:.01em;}
+.rv-text{font-size:15.5px; line-height:1.8; color:var(--text); white-space:pre-line;}
+.rv-text-empty{font-size:15px; line-height:1.7; color:var(--muted);}
+.rv-note{display:flex; gap:8px; margin-top:10px; padding:10px 12px; border-radius:12px; background:var(--amber-bg); color:#7A4E0C; font-size:14px; line-height:1.6;}
+.rv-note-label{font-weight:700; flex-shrink:0;}
+.rv-extra{font-size:14px; color:var(--muted); line-height:1.6; margin:4px 2px 0;}
+.rv-extra b{color:var(--text); font-weight:600;}
+
+/* ---------- KNOWLEDGE BASE ---------- */
+.tone-red{--tone:#D64545; --tone-bg:#FBEAEA;}
+.tone-amber{--tone:#C27412; --tone-bg:#FDF1DE;}
+.tone-sky{--tone:#2F7FB8; --tone-bg:#E6F1FA;}
+.kb-head{padding:6px 2px 0;}
+.kb-title{font-family:'Kanit',sans-serif; font-size:27px; font-weight:600; color:var(--navy); letter-spacing:-.01em; line-height:1.15;}
+.kb-sub{margin-top:6px; font-size:14px; line-height:1.6; color:var(--muted); max-width:34em;}
+.kb-search{position:relative; margin:16px 0 12px;}
+.kb-search input{width:100%; height:50px; padding:0 46px; border-radius:15px; border:1.5px solid var(--border); background:#fff; font-size:15.5px; color:var(--text); transition:border-color .2s, box-shadow .2s;}
+.kb-search input:focus{outline:none; border-color:var(--sky); box-shadow:0 0 0 4px rgba(62,146,204,.14);}
+.kb-search .s-icon{position:absolute; left:15px; top:50%; width:20px; height:20px; transform:translateY(-50%); fill:none; stroke:var(--muted); stroke-width:2; stroke-linecap:round; pointer-events:none;}
+.kb-clear{position:absolute; right:9px; top:50%; transform:translateY(-50%) scale(.6); width:32px; height:32px; border:none; border-radius:50%; background:var(--bg); color:var(--muted); font-size:14px; opacity:0; pointer-events:none; transition:opacity .15s, transform .2s;}
+.kb-search.has-q .kb-clear{opacity:1; pointer-events:auto; transform:translateY(-50%) scale(1);}
+
+.kb-sos{display:flex; align-items:center; gap:12px; padding:11px 11px 11px 13px; margin-bottom:14px; border-radius:17px; background:#fff; border:1px solid #F2CACA; color:var(--text); text-decoration:none; transition:transform .12s;}
+.kb-sos:active{transform:scale(.985);}
+.kb-sos-icon{width:42px; height:42px; border-radius:13px; background:var(--red); display:grid; place-items:center; flex-shrink:0; animation:sosPulse 2.6s ease-out infinite;}
+.kb-sos-icon svg{width:20px; height:20px; fill:none; stroke:#fff; stroke-width:2; stroke-linejoin:round;}
+@keyframes sosPulse{0%{box-shadow:0 0 0 0 rgba(214,69,69,.45);} 70%{box-shadow:0 0 0 11px rgba(214,69,69,0);} 100%{box-shadow:0 0 0 0 rgba(214,69,69,0);}}
+.kb-sos-text{min-width:0;}
+.kb-sos-text b{display:block; font-family:'Kanit',sans-serif; font-weight:600; font-size:15.5px; color:var(--red);}
+.kb-sos-text small{display:block; margin-top:1px; font-size:12.5px; color:var(--muted);}
+.kb-sos-go{margin-left:auto; flex-shrink:0; background:var(--red); color:#fff; font-family:'Kanit',sans-serif; font-weight:600; font-size:14px; padding:9px 16px; border-radius:999px;}
+
+.kb-chips{display:flex; gap:8px; overflow-x:auto; padding:2px; margin:0 -2px 14px; scrollbar-width:none;}
+.kb-chips::-webkit-scrollbar{display:none;}
+.kb-chip{flex-shrink:0; display:inline-flex; align-items:center; gap:7px; height:38px; padding:0 14px; border-radius:999px; border:1.5px solid var(--border); background:#fff; color:var(--text); font-size:14px; font-weight:600; transition:background .2s, color .2s, border-color .2s, transform .1s;}
+.kb-chip .n{font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; color:var(--muted); background:var(--bg); padding:1px 7px; border-radius:999px; transition:background .2s, color .2s;}
+.kb-chip.active{background:var(--navy); border-color:var(--navy); color:#fff;}
+.kb-chip.active .n{background:rgba(255,255,255,.18); color:#fff;}
+.kb-chip:active{transform:scale(.95);}
+
+.kb-feature{display:block; width:100%; padding:0; margin-bottom:14px; text-align:left; background:#fff; border:1px solid var(--border); border-radius:22px; overflow:hidden; box-shadow:0 12px 30px rgba(11,61,98,.10); cursor:pointer; animation:kbIn .42s cubic-bezier(.2,.8,.3,1) both; transition:transform .15s, box-shadow .2s;}
+.kb-feature:hover{box-shadow:0 16px 36px rgba(11,61,98,.15);}
+.kb-feature:active{transform:scale(.99);}
+.kb-feature-media{height:156px; background:var(--tone-bg); display:grid; place-items:center; overflow:hidden; font-size:60px;}
+.kb-feature-media img{width:100%; height:100%; object-fit:cover; transition:transform .5s ease;}
+.kb-feature:hover .kb-feature-media img{transform:scale(1.03);}
+.kb-feature-body{padding:14px 18px 18px;}
+.kb-feature-body h3{font-family:'Kanit',sans-serif; font-size:20px; line-height:1.3; color:var(--navy); margin:9px 0 5px;}
+.kb-feature-body p{font-size:14px; line-height:1.6; color:var(--muted); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
+.kb-read{display:inline-flex; align-items:center; gap:4px; margin-top:11px; font-size:14px; font-weight:700; color:var(--sky);}
+.kb-read svg{width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; transition:transform .2s;}
+.kb-feature:hover .kb-read svg{transform:translateX(3px);}
+.kb-cat{display:inline-block; font-size:12px; font-weight:700; color:var(--tone); background:var(--tone-bg); padding:3px 10px; border-radius:999px; line-height:1.4;}
+
+.kb-item{display:flex; align-items:center; gap:13px; width:100%; padding:12px 12px 12px 12px; margin-bottom:10px; text-align:left; background:#fff; border:1px solid var(--border); border-radius:17px; cursor:pointer; animation:kbIn .36s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--d, 0) * 45ms); transition:border-color .15s, box-shadow .2s, transform .12s;}
+.kb-item:hover{border-color:#C4D6E6; box-shadow:0 8px 20px rgba(11,61,98,.08);}
+.kb-item:active{transform:scale(.985);}
+.kb-list.calm .kb-item, .kb-list.calm .kb-feature{animation:none;}
+.kb-thumb{width:58px; height:58px; border-radius:15px; background:var(--tone-bg); display:grid; place-items:center; flex-shrink:0; overflow:hidden; font-size:24px;}
+.kb-thumb img{width:100%; height:100%; object-fit:cover;}
+.kb-ico{fill:none; stroke:var(--tone); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
+.kb-thumb .kb-ico{width:27px; height:27px;}
+.kb-feature-media .kb-ico{width:66px; height:66px; stroke-width:1.5;}
+.kb-body{flex:1; min-width:0;}
+.kb-item .kb-cat{font-size:11px; padding:2px 8px;}
+.kb-t{margin-top:5px; font-size:15.5px; font-weight:700; line-height:1.35; color:var(--navy);}
+.kb-s{margin-top:2px; font-size:13px; line-height:1.5; color:var(--muted); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
+.kb-chev{width:18px; height:18px; flex-shrink:0; fill:none; stroke:#A6BACB; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; transition:transform .2s, stroke .2s;}
+.kb-item:hover .kb-chev{transform:translateX(3px); stroke:var(--sky);}
+.kb-empty{text-align:center; padding:40px 16px; color:var(--muted); font-size:14px; line-height:1.6; animation:kbIn .3s ease both;}
+.kb-empty svg{width:44px; height:44px; fill:none; stroke:#B9CADA; stroke-width:1.6; stroke-linecap:round; margin-bottom:8px;}
+.kb-empty button{margin-top:12px;}
+@keyframes kbIn{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+
+/* หน้าอ่านบทความ */
+.kd-hero{position:relative; margin:-22px -20px 18px; min-height:132px; background:var(--tone-bg); display:grid; place-items:center; border-radius:22px 22px 0 0; overflow:hidden; font-size:56px;}
+.kd-hero img{display:block; width:100%; max-height:300px; object-fit:contain;}
+.kd-hero .kb-ico{width:60px; height:60px; stroke-width:1.5; margin:34px 0;}
+.kd-close{position:absolute; top:12px; right:12px; z-index:2; width:36px; height:36px; border:none; border-radius:50%; background:rgba(255,255,255,.94); color:var(--navy); font-size:15px; box-shadow:0 3px 10px rgba(0,0,0,.14);}
+.kd-title{font-family:'Kanit',sans-serif; font-size:23px; line-height:1.3; color:var(--navy); margin:10px 0 6px; animation:kbIn .35s ease .05s both;}
+.kd-summary{font-size:15px; line-height:1.65; color:var(--muted); margin-bottom:14px; animation:kbIn .35s ease .1s both;}
+.kd-warn{display:flex; gap:10px; align-items:flex-start; margin-bottom:18px; padding:12px 14px; border-radius:15px; background:var(--red-bg); color:#9E2F2F; font-size:14px; line-height:1.55; animation:kbIn .35s ease .14s both;}
+.kd-warn a{color:var(--red); font-weight:700; white-space:nowrap;}
+.kd-content{white-space:pre-line; font-size:16px; line-height:1.9; color:var(--text); animation:kbIn .35s ease .18s both;}
+.kd-actions{display:grid; gap:10px; margin-top:20px;}
+a.btn{text-decoration:none;}
+@media(min-width:640px){ .kd-hero{border-radius:20px 20px 0 0;} }
+
 /* ---------- KNOWLEDGE CARD ---------- */
 .know-card{background:#fff; border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:10px; display:flex; gap:12px; cursor:pointer; transition:box-shadow .15s;}
 .know-card:hover{box-shadow:var(--shadow);}
@@ -244,13 +353,19 @@ body.has-sticky{padding-bottom:150px;}
 .know-content{white-space:pre-line; font-size:14px; line-height:1.8; color:var(--text);}
 
 /* ---------- MODAL ---------- */
-.modal-overlay{position:fixed; inset:0; background:rgba(8,41,68,0.55); display:flex; align-items:flex-end; justify-content:center; z-index:100; opacity:0; pointer-events:none; transition:opacity .2s;}
+.modal-overlay{position:fixed; inset:0; background:rgba(6,26,44,0.5); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); display:flex; align-items:flex-end; justify-content:center; z-index:100; opacity:0; pointer-events:none; transition:opacity .22s;}
 .modal-overlay.open{opacity:1; pointer-events:auto;}
-.modal{background:#fff; border-radius:22px 22px 0 0; width:100%; max-width:480px; max-height:88vh; overflow-y:auto; padding:22px 20px 26px; transform:translateY(16px); transition:transform .2s;}
+.modal{position:relative; background:#fff; border-radius:26px 26px 0 0; width:100%; max-width:520px; max-height:90vh; overflow-y:auto; overscroll-behavior:contain; padding:22px 20px calc(24px + env(safe-area-inset-bottom)); transform:translateY(24px); box-shadow:0 -12px 40px rgba(6,26,44,.22);}
 .modal-overlay.open .modal{transform:translateY(0);}
-@media(min-width:640px){.modal-overlay{align-items:center;} .modal{border-radius:20px;}}
-.modal-header{display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;}
-.modal-close{background:var(--bg); border:none; width:32px; height:32px; border-radius:50%; font-size:16px; color:var(--muted);}
+.modal::before{content:''; position:absolute; top:8px; left:50%; width:42px; height:5px; margin-left:-21px; border-radius:3px; background:rgba(120,145,170,.35); z-index:4;}
+@media(min-width:640px){.modal-overlay{align-items:center;} .modal{border-radius:22px; padding-bottom:24px;} .modal::before{display:none;}}
+.modal-header{position:sticky; top:-22px; z-index:3; display:flex; align-items:center; justify-content:space-between; gap:12px; margin:-22px -20px 14px; padding:24px 20px 12px; background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);}
+.modal-header h3{font-family:'Kanit',sans-serif; font-size:19px; line-height:1.3; color:var(--navy);}
+.modal-close{flex-shrink:0; background:var(--bg); border:none; width:36px; height:36px; border-radius:50%; font-size:15px; color:var(--navy); transition:background .15s;}
+.modal-close:hover{background:#E6EDF4;}
+.modal-actions{position:sticky; bottom:calc(-24px - env(safe-area-inset-bottom)); z-index:3; display:flex; gap:10px; margin:18px -20px calc(-24px - env(safe-area-inset-bottom)); padding:14px 20px calc(18px + env(safe-area-inset-bottom)); background:rgba(255,255,255,.97); border-top:1px solid var(--border);}
+.modal > .btn-block:last-child{position:sticky; bottom:0; margin-top:6px; z-index:3;}
+@media(min-width:640px){ .modal-actions{bottom:-24px; margin-bottom:-24px; padding-bottom:18px;} }
 
 /* ---------- TOAST ---------- */
 .toast{position:fixed; top:16px; left:50%; transform:translateX(-50%) translateY(-20px); z-index:200; background:var(--navy); color:#fff; padding:12px 20px; border-radius:12px; font-size:14px; font-weight:500; opacity:0; transition:all .25s; box-shadow:var(--shadow-lg); max-width:90%; text-align:center;}
@@ -390,7 +505,8 @@ body.print-mode #print-area {
 
 @media(min-width:760px){
   main{padding:24px;}
-  .bottom-nav{max-width:920px; left:50%; transform:translateX(-50%); border-radius:18px 18px 0 0; border:1px solid var(--border); border-bottom:none;}
+  .bottom-nav{left:50%; right:auto; width:min(500px, calc(100% - 24px)); transform:translateX(-50%);}
+  .sticky-inner{max-width:500px;}
 }
 
 /* ---------- WELCOME SPLASH: boarding pass on the DMK runway ---------- */
@@ -534,12 +650,13 @@ body.print-mode #print-area {
 <div id="sticky-submit"></div>
 <div id="print-area"></div>
 
-<nav class="bottom-nav" id="bottom-nav">
-  <button class="nav-btn" data-view="request"><span class="nav-icon">📋</span>เบิกยา<span class="nav-badge" id="cart-badge"></span></button>
-  <button class="nav-btn" data-view="knowledge"><span class="nav-icon">🫀</span>ความรู้</button>
-  <button class="nav-btn" data-view="import"><span class="nav-icon">📥</span>นำเข้า</button>
-  <button class="nav-btn" data-view="reports"><span class="nav-icon">🖨️</span>รายงาน</button>
-  <button class="nav-btn" data-view="admin"><span class="nav-icon">🛡️</span>แอดมิน</button>
+<nav class="bottom-nav" id="bottom-nav" aria-label="เมนูหลัก">
+  <span class="nav-indicator" aria-hidden="true"></span>
+  <button class="nav-btn" data-view="request"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-45 12 12)"><rect x="3" y="8.5" width="18" height="7" rx="3.5"/><path d="M12 8.5v7"/></g></svg>เบิกยา<span class="nav-badge" id="cart-badge"></span></button>
+  <button class="nav-btn" data-view="knowledge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4H9a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5h-5A1.5 1.5 0 0 1 3 16z"/><path d="M21 5.5A1.5 1.5 0 0 0 19.5 4H15a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5h5A1.5 1.5 0 0 0 21 16z"/></svg>ความรู้</button>
+  <button class="nav-btn" data-view="import"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8 12 4l8.5 4v8L12 20l-8.5-4z"/><path d="M3.5 8 12 12l8.5-4M12 12v8"/></svg>นำเข้า</button>
+  <button class="nav-btn" data-view="reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 14h10v6.5H7z"/></svg>รายงาน</button>
+  <button class="nav-btn" data-view="admin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8 7.5 9.5 4.3-1.5 7.5-5 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>แอดมิน</button>
 </nav>
 
 <div class="modal-overlay" id="modal-overlay">
@@ -782,9 +899,15 @@ document.getElementById('bottom-nav').addEventListener('click', (e) => {
   if (!btn) return;
   navigate(btn.dataset.view);
 });
+const NAV_ORDER = ['request', 'knowledge', 'import', 'reports', 'admin'];
 function navigate(view) {
   state.view = view;
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    const on = b.dataset.view === view;
+    b.classList.toggle('active', on);
+    if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+  document.getElementById('bottom-nav').style.setProperty('--i', Math.max(0, NAV_ORDER.indexOf(view)));
   render();
   window.scrollTo(0, 0);
   const content = document.getElementById('content');
@@ -1171,35 +1294,40 @@ function reviewRequest() {
 
   state.pendingRequest = { date, employeeId, employeeName, symptom, caretaker, note: userNote };
 
-  const itemsHtml = state.cart.map(c => {
-    const medNoteHtml = c.note ? `<div style="margin-top:6px; color:var(--amber); font-weight:600;">📌 หมายเหตุ: ${c.note}</div>` : '';
-    return `
-    <div style="border-bottom:1px solid var(--border); padding:10px 0;">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-        <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-          ${thumbHtml(c, 'sm')}
-          <span style="font-weight:600; font-size:13.5px; color:var(--navy);">${esc(c.name)}</span>
-        </div>
-        <span style="font-family:'JetBrains Mono',monospace; font-size:13px; flex-shrink:0;">${c.qty} ${esc(c.unit)}</span>
+  const totalQtyText = state.cart.length + ' รายการ';
+  const itemsHtml = state.cart.map((c, i) => `
+    <article class="rv-item" style="--d:${i}">
+      <div class="rv-item-head">
+        ${thumbHtml(c)}
+        <div class="rv-name">${esc(c.name)}</div>
+        <span class="rv-qty">${c.qty} ${esc(c.unit)}</span>
       </div>
-      <div style="font-size:12.5px; color:var(--text); margin-top:6px; background:var(--sky-light); padding:8px 10px; border-radius:9px; line-height:1.6; white-space:pre-line;">
-        <b>💊 ข้อบ่งใช้/วิธีใช้:</b>\n${c.indication || 'ไม่มีข้อมูลระบุเพิ่มเติม โปรดสอบถามผู้ดูแลก่อนใช้'}
-        ${medNoteHtml}
-      </div>
-    </div>`;
-  }).join('');
+      <div class="rv-label">ข้อบ่งใช้และวิธีใช้</div>
+      ${c.indication
+        ? `<div class="rv-text">${c.indication}</div>`
+        : `<div class="rv-text-empty">ยังไม่มีข้อมูลวิธีใช้ ให้สอบถามผู้ดูแลก่อนใช้</div>`}
+      ${c.note ? `<div class="rv-note"><span class="rv-note-label">หมายเหตุ</span><span>${c.note}</span></div>` : ''}
+    </article>`).join('');
 
   openModal(`
-    <div class="modal-header"><h3 style="font-size:16px;">⚠️ ตรวจสอบข้อบ่งใช้ก่อนยืนยัน</h3><button class="modal-close" onclick="closeModal()">✕</button></div>
-    <div style="background: var(--red-bg); color: var(--red); padding: 12px; border-radius: 8px; font-size: 13px; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
-      <span style="font-size: 18px;">⚠️</span> หากรับประทานยาหรือปฐมพยาบาลแล้ว อาการไม่ดีขึ้น โปรดไปพบแพทย์
+    <div class="modal-header"><h3>ตรวจสอบก่อนยืนยันเบิก</h3><button class="modal-close" onclick="closeModal()" aria-label="ปิด">✕</button></div>
+    <div class="rv-who">
+      <span class="rv-avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></span>
+      <div><b>${esc(employeeName)}</b><small>รหัส ${esc(employeeId)} · ${esc(formatDate(date))}<br>ผู้ดูแล ${esc(caretaker)}</small></div>
     </div>
-    <div style="max-height:260px; overflow-y:auto; margin-bottom:16px;">${itemsHtml}</div>
-    <div style="display:flex; gap:10px;">
+    <div class="rv-alert">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.2v.01"/></svg>
+      <span>อ่านวิธีใช้ของยาแต่ละรายการก่อนยืนยัน ถ้าใช้ยาหรือปฐมพยาบาลแล้วอาการไม่ดีขึ้น ให้ไปพบแพทย์</span>
+    </div>
+    <div class="rv-heading"><h4>รายการที่จะเบิก</h4><span>${totalQtyText}</span></div>
+    ${itemsHtml}
+    ${symptom || userNote ? `<p class="rv-extra">${symptom ? `<b>อาการ:</b> ${esc(symptom)}<br>` : ''}${userNote ? `<b>หมายเหตุ:</b> ${esc(userNote)}` : ''}</p>` : ''}
+    <div class="modal-actions">
       <button class="btn btn-outline btn-block" onclick="closeModal()">กลับไปแก้ไข</button>
       <button class="btn btn-primary btn-block" id="confirm-submit-btn" onclick="submitFullRequest()">ยืนยันการเบิก</button>
     </div>
   `);
+  document.getElementById('modal-body').scrollTop = 0;
 }
 
 async function submitFullRequest() {
@@ -1247,7 +1375,7 @@ function showThankYouModal() {
         ${a.requestId ? `<div class="success-ref">เลขที่ ${esc(a.requestId)}</div>` : ''}
         <div class="success-sign">— ป๊อปปี้ Duty DMK 💙</div>
       </div>
-      <div style="display:flex; gap:10px; margin-top:20px;">
+      <div class="modal-actions">
         <button class="btn btn-outline btn-block" onclick="closeModal()">ปิด</button>
         <button class="btn btn-primary btn-block" onclick="printSlip()">🖨️ พิมพ์ใบเบิก</button>
       </div>
@@ -1258,9 +1386,23 @@ function showThankYouModal() {
 /* ============================================================
    VIEW: KNOWLEDGE
    ============================================================ */
+const KB_ICONS = {
+  red: '<svg class="kb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.6a5 5 0 0 0-8.8-3.2A5 5 0 0 0 3.2 8.6C3.2 14 12 20 12 20s8.8-6 8.8-11.4z"/><path d="M3.6 12h4l2-3 3 6 2-3h5.8"/></svg>',
+  amber: '<svg class="kb-ico" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-45 12 12)"><rect x="2.5" y="8" width="19" height="8" rx="4"/><path d="M9 8v8M15 8v8"/></g></svg>',
+  sky: '<svg class="kb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4H9a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5h-5A1.5 1.5 0 0 1 3 16z"/><path d="M21 5.5A1.5 1.5 0 0 0 19.5 4H15a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5h5A1.5 1.5 0 0 0 21 16z"/></svg>'
+};
+const SVG_CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+
 function knowledgeCategories() {
   const cats = Array.from(new Set(state.knowledge.map(a => a.category).filter(Boolean)));
   return cats;
+}
+// สีประจำหมวด: ช่วยชีวิต/CPR/AED = แดง, ปฐมพยาบาล = ส้ม, อื่น ๆ = ฟ้า
+function knowledgeTone(a) {
+  const t = ((a.category || '') + ' ' + (a.title || '')).toUpperCase();
+  if (/ช่วยชีวิต|CPR|AED|หัวใจ/.test(t)) return 'red';
+  if (/ปฐมพยาบาล|แผล|ไฟไหม้|น้ำร้อน|เลือด/.test(t)) return 'amber';
+  return 'sky';
 }
 function knowledgeIcon(cat) {
   if (!cat) return '📖';
@@ -1268,60 +1410,130 @@ function knowledgeIcon(cat) {
   if (cat.includes('ปฐมพยาบาล')) return '🩹';
   return '📖';
 }
+
 function renderKnowledgeView() {
   const cats = knowledgeCategories();
+  const count = c => c === 'all' ? state.knowledge.length : state.knowledge.filter(a => a.category === c).length;
+  const chip = (c, label) => `<button class="kb-chip ${state.knowledgeFilter === c ? 'active' : ''}" data-cat="${esc(c)}">${esc(label)}${state.knowledgeLoaded ? `<span class="n">${count(c)}</span>` : ''}</button>`;
   document.getElementById('content').innerHTML = `
-    <div class="card">
-      <div class="section-title"><h2>🫀 คลังความรู้ความปลอดภัยและปฐมพยาบาล</h2></div>
-      <div class="section-hint">ความรู้เกี่ยวกับการช่วยชีวิตขั้นพื้นฐาน (CPR), การใช้เครื่อง AED และการปฐมพยาบาลเบื้องต้น — ดูแลและอัปเดตโดยเจ้าหน้าที่คณะกรรมการความปลอดภัยและอาชีวอนามัย ครัวการบิน กรุงเทพ ดอนเมือง</div>
-      <div class="search-box">
-        <span class="icon">🔍</span>
-        <input type="text" id="know-search" placeholder="ค้นหาบทความ...">
+    <section class="kb">
+      <header class="kb-head">
+        <h2 class="kb-title">คลังความรู้</h2>
+        <p class="kb-sub">การช่วยชีวิต (CPR) การใช้เครื่อง AED และการปฐมพยาบาลเบื้องต้น ดูแลโดยคณะกรรมการความปลอดภัยและอาชีวอนามัย ครัวการบินดอนเมือง</p>
+      </header>
+      <div class="kb-search" id="kb-search">
+        <svg class="s-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="know-search" placeholder="ค้นหา เช่น CPR แผลไฟไหม้" autocomplete="off" aria-label="ค้นหาบทความ">
+        <button class="kb-clear" type="button" id="kb-clear" aria-label="ล้างคำค้นหา">✕</button>
       </div>
-      <div class="chip-row" id="know-chips">
-        <button class="chip ${state.knowledgeFilter==='all'?'active':''}" data-cat="all">ทั้งหมด</button>
-        ${cats.map(c => `<button class="chip ${state.knowledgeFilter===c?'active':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}
+      <a class="kb-sos" href="tel:1669">
+        <span class="kb-sos-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+        <span class="kb-sos-text"><b>เหตุฉุกเฉิน โทร 1669</b><small>หมดสติ ไม่หายใจ หรือเจ็บหน้าอกรุนแรง</small></span>
+        <span class="kb-sos-go">โทร</span>
+      </a>
+      <div class="kb-chips" id="know-chips">
+        ${chip('all', 'ทั้งหมด')}
+        ${cats.map(c => chip(c, c)).join('')}
       </div>
-      <div id="know-list"></div>
-    </div>`;
-  renderKnowledgeList();
+      <div class="kb-list" id="know-list"></div>
+    </section>`;
+  renderKnowledgeList(true);
 
   document.getElementById('know-chips').addEventListener('click', (e) => {
-    const chip = e.target.closest('.chip');
-    if (!chip) return;
-    state.knowledgeFilter = chip.dataset.cat;
-    document.querySelectorAll('#know-chips .chip').forEach(c => c.classList.toggle('active', c === chip));
-    renderKnowledgeList();
+    const c = e.target.closest('.kb-chip');
+    if (!c || c.classList.contains('active')) return;
+    state.knowledgeFilter = c.dataset.cat;
+    document.querySelectorAll('#know-chips .kb-chip').forEach(x => x.classList.toggle('active', x === c));
+    c.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    renderKnowledgeList(true);
   });
-  document.getElementById('know-search').addEventListener('input', () => renderKnowledgeList());
+  const input = document.getElementById('know-search');
+  input.addEventListener('input', () => {
+    document.getElementById('kb-search').classList.toggle('has-q', !!input.value);
+    renderKnowledgeList(false);
+  });
+  document.getElementById('kb-clear').addEventListener('click', () => {
+    input.value = '';
+    document.getElementById('kb-search').classList.remove('has-q');
+    renderKnowledgeList(true);
+    input.focus();
+  });
 }
-function renderKnowledgeList() {
+
+function kbMedia(a, fallbackHtml) {
+  return a.image ? imgTag(a.image, 'alt=""', knowledgeIcon(a.category)) : fallbackHtml;
+}
+
+function renderKnowledgeList(animate = true) {
   const el = document.getElementById('know-list');
   if (!el) return;
+  el.classList.toggle('calm', !animate);
   const q = (document.getElementById('know-search')?.value || '').trim().toLowerCase();
   let list = state.knowledge;
   if (state.knowledgeFilter !== 'all') list = list.filter(a => a.category === state.knowledgeFilter);
-  if (q) list = list.filter(a => (a.title + ' ' + a.summary).toLowerCase().includes(q));
+  if (q) list = list.filter(a => (a.title + ' ' + a.summary + ' ' + a.category + ' ' + (a.content || '')).toLowerCase().includes(q));
 
   if (state.knowledge.length === 0 && !state.knowledgeLoaded) { el.innerHTML = skeletonRows(3); return; }
-  if (state.knowledge.length === 0) { el.innerHTML = `<div class="empty"><div class="empty-icon">📚</div>ยังไม่มีบทความความรู้ — แอดมินสามารถเพิ่มได้ที่เมนู "จัดการความรู้"</div>`; return; }
-  if (list.length === 0) { el.innerHTML = `<div class="empty">ไม่พบบทความที่ค้นหา</div>`; return; }
+  if (state.knowledge.length === 0) {
+    el.innerHTML = `<div class="kb-empty">${KB_ICONS.sky.replace('kb-ico', '')}<div>ยังไม่มีบทความ<br>แอดมินเพิ่มได้ที่เมนูแอดมิน → จัดการความรู้</div></div>`;
+    return;
+  }
+  if (list.length === 0) {
+    el.innerHTML = `<div class="kb-empty"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <div>ไม่พบบทความที่ตรงกับ "${esc(q || state.knowledgeFilter)}"</div>
+      <button class="btn btn-outline btn-sm" onclick="resetKnowledgeFilter()">ดูบทความทั้งหมด</button></div>`;
+    return;
+  }
 
-  el.innerHTML = list.map(a => `
-    <div class="know-card" onclick="openKnowledgeDetail(${a.rowIndex})">
-      <div class="know-icon">${a.image ? imgTag(a.image, '', knowledgeIcon(a.category)) : knowledgeIcon(a.category)}</div>
-      <div class="know-body">
-        <div class="know-title">${esc(a.title)}</div>
-        <div class="know-summary">${esc(a.summary)}</div>
-        ${a.category ? `<span class="pill pill-purple" style="margin-top:6px;">${esc(a.category)}</span>` : ''}
-      </div>
-    </div>`).join('');
+  // บทความเด่น: เมื่อดู "ทั้งหมด" และไม่ได้ค้นหา เลือกบทความช่วยชีวิตก่อน
+  let featured = null;
+  if (state.knowledgeFilter === 'all' && !q && list.length > 1) {
+    featured = list.find(a => knowledgeTone(a) === 'red') || list[0];
+    list = list.filter(a => a !== featured);
+  }
+
+  let html = '';
+  if (featured) {
+    const tone = knowledgeTone(featured);
+    html += `
+      <button class="kb-feature tone-${tone}" onclick="openKnowledgeDetail(${featured.rowIndex})">
+        <div class="kb-feature-media">${kbMedia(featured, KB_ICONS[tone])}</div>
+        <div class="kb-feature-body">
+          ${featured.category ? `<span class="kb-cat">${esc(featured.category)}</span>` : ''}
+          <h3>${esc(featured.title)}</h3>
+          ${featured.summary ? `<p>${esc(featured.summary)}</p>` : ''}
+          <span class="kb-read">อ่านบทความ${SVG_CHEV}</span>
+        </div>
+      </button>`;
+  }
+  html += list.map((a, i) => {
+    const tone = knowledgeTone(a);
+    return `
+      <button class="kb-item tone-${tone}" style="--d:${Math.min(i + (featured ? 1 : 0), 8)}" onclick="openKnowledgeDetail(${a.rowIndex})">
+        <div class="kb-thumb">${kbMedia(a, KB_ICONS[tone])}</div>
+        <div class="kb-body">
+          ${a.category ? `<span class="kb-cat">${esc(a.category)}</span>` : ''}
+          <div class="kb-t">${esc(a.title)}</div>
+          ${a.summary ? `<div class="kb-s">${esc(a.summary)}</div>` : ''}
+        </div>
+        <svg class="kb-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </button>`;
+  }).join('');
+  el.innerHTML = html;
+}
+
+function resetKnowledgeFilter() {
+  state.knowledgeFilter = 'all';
+  const input = document.getElementById('know-search');
+  if (input) input.value = '';
+  renderKnowledgeView();
 }
 
 function openKnowledgeDetail(rowIndex) {
   const a = state.knowledge.find(x => x.rowIndex === rowIndex);
   if (!a) return;
-  
+  const tone = knowledgeTone(a);
+
   let songCardHtml = '';
   if (a.spotify) {
     const songs = a.spotify.split(/[,\n]/).map(s => s.trim()).filter(s => s);
@@ -1331,7 +1543,7 @@ function openKnowledgeDetail(rowIndex) {
         let title = 'เปิดเพลงช่วยคุมจังหวะ CPR';
         let imgUrl = 'https://raw.githubusercontent.com/wobsoriano/spotify-icon/master/spotify-icon.png';
         let spotifyUrl = '#';
-        
+
         if (parts.length === 1) {
           spotifyUrl = parts[0];
         } else if (parts.length === 2) {
@@ -1348,7 +1560,7 @@ function openKnowledgeDetail(rowIndex) {
           }
           spotifyUrl = parts[2];
         }
-        
+
         return `
           <a href="${esc(spotifyUrl)}" target="_blank" class="song-link-card">
             <img src="${esc(imgUrl)}" alt="Song Cover" class="song-img" onerror="this.src='https://raw.githubusercontent.com/wobsoriano/spotify-icon/master/spotify-icon.png'">
@@ -1360,33 +1572,36 @@ function openKnowledgeDetail(rowIndex) {
           </a>
         `;
       }).join('');
-      
+
       songCardHtml = `
-        <div style="margin-top:16px; padding-top:16px; border-top:1.5px dashed var(--border);">
-          <div style="font-size:13.5px; color:var(--navy); font-weight:700; margin-bottom:10px;">🎧 เพลงคุมจังหวะ CPR (100-120 BPM)</div>
+        <div style="margin-top:20px; padding-top:16px; border-top:1.5px dashed var(--border);">
+          <div style="font-size:14px; color:var(--navy); font-weight:700; margin-bottom:10px;">🎧 เพลงคุมจังหวะ CPR (100-120 BPM)</div>
           ${cards}
         </div>
       `;
     }
   }
 
+  const body = a.content || a.summary;
   openModal(`
-    <div class="modal-header"><h3 style="font-size:16px;">${esc(a.title)}</h3><button class="modal-close" onclick="closeModal()">✕</button></div>
-    
-    <div style="background: var(--red-bg); color: var(--red); padding: 12px; border-radius: 8px; font-size: 13px; font-weight: 600; margin-bottom: 14px; display: flex; align-items: center; gap: 8px;">
-      <span style="font-size: 18px;">⚠️</span> หากทำการปฐมพยาบาลแล้ว อาการไม่ดีขึ้น โปรดพาผู้ป่วยส่งโรงพยาบาล หรือโทร 1669
+    <div class="kd tone-${tone}">
+      <div class="kd-hero">
+        <button class="kd-close" onclick="closeModal()" aria-label="ปิด">✕</button>
+        ${kbMedia(a, KB_ICONS[tone])}
+      </div>
+      ${a.category ? `<span class="kb-cat">${esc(a.category)}</span>` : ''}
+      <h2 class="kd-title">${esc(a.title)}</h2>
+      ${a.content && a.summary ? `<p class="kd-summary">${esc(a.summary)}</p>` : ''}
+      <div class="kd-warn"><span aria-hidden="true">⚠️</span><span>ถ้าปฐมพยาบาลแล้วอาการไม่ดีขึ้น ให้พาผู้ป่วยส่งโรงพยาบาล หรือ <a href="tel:1669">โทร 1669</a></span></div>
+      <div class="kd-content">${esc(body)}</div>
+      ${songCardHtml}
+      ${a.video || a.reference ? `<div class="kd-actions">
+        ${a.video ? `<a href="${esc(a.video)}" target="_blank" class="btn btn-primary btn-block">▶️ ดูวิดีโอประกอบ</a>` : ''}
+        ${a.reference ? `<a href="${esc(a.reference)}" target="_blank" class="btn btn-outline btn-block">🔗 ดูข้อมูลอ้างอิงจากต้นฉบับ</a>` : ''}
+      </div>` : ''}
     </div>
-
-    ${a.image ? imgTag(a.image, 'style="max-width:100%; height:auto; display:block; margin:0 auto 14px; border-radius:12px;"') : ''}
-    
-    ${a.category ? `<span class="pill pill-purple" style="margin-bottom:12px;">${esc(a.category)}</span>` : ''}
-    <div class="know-content">${esc(a.content || a.summary)}</div>
-    
-    ${songCardHtml}
-    
-    ${a.video ? `<div style="margin-top:16px;"><a href="${esc(a.video)}" target="_blank" class="btn btn-primary btn-block">▶️ ดูวิดีโอประกอบ</a></div>` : ''}
-    ${a.reference ? `<div style="margin-top:10px;"><a href="${esc(a.reference)}" target="_blank" class="btn btn-outline btn-block">🔗 ดูข้อมูลอ้างอิงจากต้นฉบับ</a></div>` : ''}
   `);
+  document.getElementById('modal-body').scrollTop = 0;
 }
 
 /* ============================================================
@@ -2050,8 +2265,8 @@ function readMedicineForm() {
 function confirmDeleteMedicine(rowIndex, name) {
   openModal(`
     <div class="modal-header"><h3>ลบรายการ?</h3><button class="modal-close" onclick="closeModal()">✕</button></div>
-    <p style="margin-bottom:18px;">ต้องการลบ "<b>${esc(name)}</b>" ออกจากรายการยาใช่หรือไม่? ประวัติการเบิก/นำเข้าเดิมจะยังอยู่</p>
-    <div style="display:flex;gap:10px;">
+    <p style="font-size:15px; line-height:1.7;">ต้องการลบ "<b>${esc(name)}</b>" ออกจากรายการยาใช่หรือไม่? ประวัติการเบิกและนำเข้าเดิมจะยังอยู่</p>
+    <div class="modal-actions">
       <button class="btn btn-outline btn-block" onclick="closeModal()">ยกเลิก</button>
       <button class="btn btn-danger btn-block" onclick="deleteMedicine(${rowIndex})">ยืนยันลบ</button>
     </div>`);
@@ -2142,8 +2357,8 @@ function readKnowledgeForm() {
 function confirmDeleteKnowledge(rowIndex, title) {
   openModal(`
     <div class="modal-header"><h3>ลบบทความ?</h3><button class="modal-close" onclick="closeModal()">✕</button></div>
-    <p style="margin-bottom:18px;">ต้องการลบ "<b>${esc(title)}</b>" ใช่หรือไม่?</p>
-    <div style="display:flex;gap:10px;">
+    <p style="font-size:15px; line-height:1.7;">ต้องการลบ "<b>${esc(title)}</b>" ใช่หรือไม่?</p>
+    <div class="modal-actions">
       <button class="btn btn-outline btn-block" onclick="closeModal()">ยกเลิก</button>
       <button class="btn btn-danger btn-block" onclick="deleteKnowledgeItem(${rowIndex})">ยืนยันลบ</button>
     </div>`);
